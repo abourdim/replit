@@ -1,0 +1,2934 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="mosque" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Replit Field Guide · Workshop-DIY</title>
+<meta name="theme-color" content="#0e0a04">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&family=Righteous&family=Orbitron:wght@400;500;700;900&family=Bangers&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+  [data-theme="mosque"] {
+    --bg: #0e0a04; --bg-2: #18110a; --bg-3: #221810;
+    --ink: #f3e8cf; --dim: #a8947b; --faint: #6b5a46;
+    --accent: #d4a74a; --accent-2: #4a6ba8; --line: #2c2418;
+  }
+  [data-theme="zellige"] {
+    --bg: #0a0d18; --bg-2: #10152a; --bg-3: #18203a;
+    --ink: #e4e6f4; --dim: #9aa0c4; --faint: #5e6488;
+    --accent: #4a7fc4; --accent-2: #a06bd8; --line: #1e2540;
+  }
+  [data-theme="andalus"] {
+    --bg: #0a0f08; --bg-2: #101810; --bg-3: #182218;
+    --ink: #e7f0d8; --dim: #a0b090; --faint: #607058;
+    --accent: #6fa85a; --accent-2: #d4a74a; --line: #1e2a1a;
+  }
+  [data-theme="space"] {
+    --bg: #0a0814; --bg-2: #120f24; --bg-3: #1c1838;
+    --ink: #e8e4ff; --dim: #9e96c8; --faint: #605890;
+    --accent: #9d6fe8; --accent-2: #4ac4d4; --line: #241e48;
+  }
+  [data-theme="jungle"] {
+    --bg: #0b0e07; --bg-2: #14180c; --bg-3: #1e2410;
+    --ink: #e8f0d4; --dim: #b0b888; --faint: #6a7250;
+    --accent: #b8d446; --accent-2: #e88840; --line: #232a14;
+  }
+  [data-theme="robot"] {
+    --bg: #07090c; --bg-2: #0d1118; --bg-3: #161c28;
+    --ink: #d8e4f4; --dim: #8898b0; --faint: #586878;
+    --accent: #4a8fd4; --accent-2: #e87540; --line: #1a2230;
+  }
+  [data-theme="riad"] {
+    --bg: #fbf5ec; --bg-2: #f4eadb; --bg-3: #ebddc4;
+    --ink: #3a2418; --dim: #6b4a34; --faint: #8a7058;
+    --accent: #c8552d; --accent-2: #6b7a3a; --line: #d8c5a8;
+  }
+  [data-theme="medina"] {
+    --bg: #f4f8f6; --bg-2: #eaf0ec; --bg-3: #d8e4dc;
+    --ink: #1a3a34; --dim: #3e6e60; --faint: #6a8880;
+    --accent: #2a7a6e; --accent-2: #a89878; --line: #c4d0c8;
+  }
+  [data-theme="retro"] {
+    --bg: #001100; --bg-2: #001a00; --bg-3: #002400;
+    --ink: #33ff33; --dim: #22cc22; --faint: #118811;
+    --accent: #66ff66; --accent-2: #ffff33; --line: #005500;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: 'Tajawal', sans-serif; font-weight: 300;
+    font-size: 16px; line-height: 1.7; min-height: 100vh;
+    overflow-x: hidden; transition: background 0.4s, color 0.4s;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0; pointer-events: none;
+    opacity: 0.04; z-index: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, var(--accent) 0, transparent 40%),
+      radial-gradient(circle at 80% 70%, var(--accent-2) 0, transparent 40%);
+  }
+  [data-theme="retro"] body::before {
+    background: repeating-linear-gradient(0deg, transparent 0, transparent 2px,
+      rgba(51,255,51,0.04) 2px, rgba(51,255,51,0.04) 4px);
+    opacity: 1;
+  }
+
+  /* ═══ Splash ═══ */
+  #splash {
+    position: fixed; inset: 0; z-index: 9999; background: var(--bg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: opacity 0.5s, visibility 0.5s; cursor: pointer;
+  }
+  #splash.hidden { opacity: 0; visibility: hidden; }
+  .splash-logo {
+    width: 120px; height: 120px; border: 3px solid var(--accent);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 60px; margin-bottom: 28px;
+    animation: logoSpin 2.5s ease-in-out infinite; background: var(--bg-2);
+  }
+  @keyframes logoSpin {
+    0%,100% { transform: rotate(0deg) scale(1); box-shadow: 0 0 0 rgba(0,0,0,0); }
+    50% { transform: rotate(180deg) scale(1.05); box-shadow: 0 0 40px var(--accent); }
+  }
+  .splash-tag { font-family: 'Righteous'; font-size: 32px; color: var(--accent); margin-bottom: 8px; letter-spacing: 0.05em; }
+  .splash-sub { font-family: 'Amiri'; font-size: 17px; color: var(--dim); font-style: italic; }
+  .splash-tap {
+    position: absolute; bottom: 40px;
+    font-family: 'JetBrains Mono'; font-size: 11px;
+    color: var(--faint); letter-spacing: 0.15em; text-transform: uppercase;
+    opacity: 0; animation: fadeIn 1.5s 1s forwards;
+  }
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  /* ═══ Bismillah bar ═══ */
+  .bismillah {
+    text-align: center; padding: 8px 0 6px;
+    font-family: 'Amiri'; font-size: 18px; color: var(--accent);
+    border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(10px); background: rgba(0,0,0,0.35);
+  }
+  [data-theme="riad"] .bismillah, [data-theme="medina"] .bismillah {
+    background: rgba(255,255,255,0.6);
+  }
+  .bismillah.glow { text-shadow: 0 0 20px var(--accent); }
+
+  /* ═══ Top bar with controls ═══ */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 28px; max-width: 1280px; margin: 0 auto; gap: 16px; flex-wrap: wrap;
+    font-family: 'JetBrains Mono'; font-size: 11.5px;
+    position: relative; z-index: 10;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Righteous'; font-size: 17px; color: var(--ink);
+    cursor: pointer; text-decoration: none;
+  }
+  .brand:hover { color: var(--accent); }
+  .brand .logo {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--bg-2); border: 2px solid var(--accent);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 16px;
+  }
+
+  .controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .control-btn {
+    background: var(--bg-2); border: 1px solid var(--line);
+    color: var(--dim); padding: 7px 12px; cursor: pointer;
+    border-radius: 4px; font-family: inherit; font-size: 11px;
+    letter-spacing: 0.1em; text-transform: uppercase; transition: all 0.15s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .control-btn:hover { border-color: var(--accent); color: var(--ink); }
+  .control-btn.active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .control-btn kbd {
+    background: var(--bg); border: 1px solid var(--line); color: var(--faint);
+    padding: 1px 5px; border-radius: 3px; font-family: inherit; font-size: 10px;
+    margin-left: 4px;
+  }
+
+  .control-group { position: relative; }
+  #theme-menu {
+    display: none; position: absolute; top: calc(100% + 6px); right: 0;
+    background: var(--bg-2); border: 1px solid var(--line); border-radius: 4px;
+    padding: 6px; z-index: 100; min-width: 180px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+  #theme-menu.open { display: block; }
+  .theme-opt {
+    display: flex; align-items: center; gap: 10px; padding: 8px 12px;
+    cursor: pointer; border-radius: 3px; font-size: 12px;
+    color: var(--dim); transition: all 0.1s;
+  }
+  .theme-opt:hover { background: var(--bg-3); color: var(--ink); }
+  .theme-swatch {
+    width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0;
+    border: 1px solid var(--line);
+  }
+
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 12px; font-size: 10px;
+    color: var(--dim); letter-spacing: 0.1em; text-transform: uppercase;
+    border: 1px solid var(--line); background: var(--bg-2);
+  }
+  .status-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+    box-shadow: 0 0 6px var(--accent); animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  /* ═══ Main container ═══ */
+  main { position: relative; z-index: 1; }
+
+  /* ═══ LANDING VIEW ═══ */
+  .landing { max-width: 1120px; margin: 0 auto; padding: 32px 28px 80px; }
+  .landing.hidden { display: none; }
+
+  .hero {
+    padding: 24px 0 40px;
+    border-bottom: 1px solid var(--line); margin-bottom: 40px;
+  }
+  .eyebrow {
+    font-family: 'JetBrains Mono'; font-size: 12px; font-weight: 500;
+    color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 20px; display: flex; align-items: center; gap: 12px;
+  }
+  .eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--accent); }
+  h1 {
+    font-family: 'Righteous'; font-weight: 400;
+    font-size: clamp(40px, 6vw, 64px); line-height: 1.05;
+    letter-spacing: -0.01em; margin-bottom: 18px; color: var(--ink);
+  }
+  h1 em { font-family: 'Amiri'; font-style: italic; color: var(--accent); padding: 0 4px; }
+  [data-theme="retro"] h1 { font-family: 'Orbitron'; text-shadow: 0 0 10px var(--accent); }
+  .tagline {
+    font-family: 'Amiri'; font-size: 19px; color: var(--dim);
+    line-height: 1.55; max-width: 720px; font-style: italic;
+  }
+
+  .quickstart {
+    background: linear-gradient(135deg, var(--bg-2), var(--bg-3));
+    border: 1px solid var(--accent); border-radius: 10px;
+    padding: 26px 30px; margin-bottom: 56px;
+  }
+  .quickstart h3 {
+    font-family: 'Amiri'; font-size: 24px; font-weight: 700;
+    margin-bottom: 6px; color: var(--ink); font-style: italic;
+  }
+  .quickstart p { color: var(--dim); margin-bottom: 16px; font-size: 15px; }
+  .qs-steps {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;
+  }
+  .qs-step {
+    background: var(--bg); border: 1px solid var(--line);
+    border-radius: 5px; padding: 14px 16px;
+  }
+  .qs-step-num {
+    font-family: 'JetBrains Mono'; font-size: 10px;
+    color: var(--accent); letter-spacing: 0.15em; margin-bottom: 8px;
+  }
+  .qs-step-code {
+    font-family: 'JetBrains Mono'; font-size: 12.5px; color: var(--ink);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .qs-step-code button {
+    background: transparent; border: 1px solid var(--line); color: var(--faint);
+    padding: 3px 7px; border-radius: 3px; cursor: pointer; font: inherit;
+    font-size: 10px; transition: all 0.15s; flex-shrink: 0;
+  }
+  .qs-step-code button:hover { color: var(--accent); border-color: var(--accent); }
+
+  .browse-header { margin-bottom: 28px; }
+  .browse-header h2 {
+    font-family: 'Righteous'; font-size: 32px; font-weight: 400; margin-bottom: 6px;
+  }
+  [data-theme="retro"] .browse-header h2 { font-family: 'Orbitron'; }
+  .browse-header p { color: var(--dim); font-size: 15px; }
+  .browse-header kbd {
+    background: var(--bg-2); border: 1px solid var(--line); color: var(--accent);
+    padding: 2px 7px; border-radius: 3px; font-family: 'JetBrains Mono'; font-size: 11px;
+  }
+
+  /* Category group */
+  .cat-group { margin-bottom: 36px; }
+  .cat-group.featured { padding: 20px; border: 1px solid var(--accent-2);
+    border-radius: 10px; background: var(--bg-2); }
+  .cat-header {
+    display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px;
+    padding-bottom: 10px; border-bottom: 1px dashed var(--line); flex-wrap: wrap;
+  }
+  .cat-icon { font-size: 22px; }
+  .cat-name {
+    font-family: 'Amiri'; font-size: 22px; font-weight: 700; color: var(--ink);
+    font-style: italic;
+  }
+  .cat-desc { color: var(--faint); font-size: 13.5px; margin-left: auto; }
+  [dir="rtl"] .cat-desc { margin-left: 0; margin-right: auto; }
+
+  /* Tiles */
+  .tile-row {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px;
+  }
+  .tile {
+    background: var(--bg-2); border: 1px solid var(--line);
+    border-radius: 8px; padding: 18px 20px;
+    display: flex; flex-direction: column; gap: 6px;
+    text-decoration: none; color: inherit;
+    transition: all 0.2s; cursor: pointer; position: relative; overflow: hidden;
+  }
+  .tile::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: var(--accent); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+  [dir="rtl"] .tile::before { transform-origin: right; }
+  .tile:hover {
+    border-color: var(--accent); transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  }
+  .tile:hover::before { transform: scaleX(1); }
+  .featured .tile {
+    background: var(--bg-3); border-color: var(--accent-2);
+    padding: 22px 24px;
+  }
+  .tile-icon { font-size: 26px; line-height: 1; }
+  .tile-name {
+    font-family: 'Amiri'; font-size: 18px; font-weight: 700; color: var(--ink);
+  }
+  .tile-desc { color: var(--dim); font-size: 13px; line-height: 1.45; }
+
+  /* ═══ READER VIEW ═══ */
+  .reader { display: grid; grid-template-columns: 260px 1fr; gap: 0;
+    max-width: 1280px; margin: 0 auto; min-height: 70vh; }
+  .reader.hidden { display: none; }
+
+  /* Sidebar */
+  .sidebar {
+    padding: 24px 16px 40px 28px; position: sticky; top: 52px;
+    height: calc(100vh - 52px); overflow-y: auto;
+    border-right: 1px solid var(--line);
+  }
+  [dir="rtl"] .sidebar { border-right: none; border-left: 1px solid var(--line);
+    padding: 24px 28px 40px 16px; }
+  .sidebar-home {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--dim); text-decoration: none; font-family: 'JetBrains Mono';
+    font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 8px 12px; border-radius: 4px; margin-bottom: 18px;
+    transition: all 0.15s;
+  }
+  .sidebar-home:hover { color: var(--accent); background: var(--bg-2); }
+  .side-group { margin-bottom: 18px; }
+  .side-cat {
+    display: flex; align-items: center; gap: 8px;
+    font-family: 'Amiri'; font-size: 14px; font-weight: 700; color: var(--ink);
+    padding: 6px 12px; margin-bottom: 4px; font-style: italic;
+  }
+  .side-items { display: flex; flex-direction: column; }
+  .side-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 12px 6px 28px; border-radius: 4px;
+    font-size: 13.5px; color: var(--dim); text-decoration: none;
+    transition: all 0.12s; line-height: 1.4;
+  }
+  [dir="rtl"] .side-item { padding: 6px 28px 6px 12px; }
+  .side-item:hover { background: var(--bg-2); color: var(--ink); }
+  .side-item.active {
+    background: var(--bg-3); color: var(--accent);
+    border-left: 2px solid var(--accent); padding-left: 26px;
+  }
+  [dir="rtl"] .side-item.active { border-left: none; border-right: 2px solid var(--accent); padding-right: 26px; padding-left: 12px; }
+  .side-icon { font-size: 14px; opacity: 0.85; }
+
+  /* Content pane */
+  .content-pane { padding: 24px 44px 80px; min-width: 0; }
+  .section-article { display: none; }
+  .section-article.active { display: block; animation: fadeSlide 0.25s ease; }
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .breadcrumb {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'JetBrains Mono'; font-size: 11.5px;
+    color: var(--faint); letter-spacing: 0.05em; margin-bottom: 20px;
+  }
+  .crumb { color: var(--dim); text-decoration: none; }
+  .crumb:hover { color: var(--accent); }
+  .crumb-sep { opacity: 0.5; }
+  .crumb-cat { color: var(--accent); }
+
+  /* Section nav */
+  .section-nav {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line);
+  }
+  .sn-btn {
+    display: flex; flex-direction: column; gap: 4px;
+    background: var(--bg-2); border: 1px solid var(--line);
+    border-radius: 6px; padding: 14px 18px;
+    color: inherit; text-decoration: none; transition: all 0.18s;
+  }
+  .sn-btn:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .sn-next { text-align: right; }
+  [dir="rtl"] .sn-next { text-align: left; }
+  [dir="rtl"] .sn-prev { text-align: right; }
+  .sn-label {
+    font-family: 'JetBrains Mono'; font-size: 10px;
+    color: var(--faint); letter-spacing: 0.15em; text-transform: uppercase;
+  }
+  .sn-name { font-family: 'Amiri'; font-size: 16px; font-weight: 700; color: var(--ink); }
+
+  /* ═══ Command palette ═══ */
+  .cmdk-backdrop {
+    position: fixed; inset: 0; z-index: 9000;
+    background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+    display: none; align-items: flex-start; justify-content: center;
+    padding-top: 12vh;
+  }
+  .cmdk-backdrop.open { display: flex; }
+  .cmdk {
+    background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px;
+    width: min(620px, calc(100% - 32px));
+    max-height: 70vh; overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    display: flex; flex-direction: column;
+  }
+  .cmdk-search {
+    padding: 16px 20px; border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .cmdk-icon { color: var(--accent); font-size: 18px; }
+  .cmdk-input {
+    flex: 1; background: transparent; border: none; outline: none;
+    font-family: inherit; font-size: 16px; color: var(--ink);
+  }
+  .cmdk-hint {
+    font-family: 'JetBrains Mono'; font-size: 10px;
+    color: var(--faint); text-align: center;
+    padding: 8px; border-top: 1px solid var(--line);
+  }
+  .cmdk-results {
+    overflow-y: auto; flex: 1; padding: 6px;
+  }
+  .cmdk-group-label {
+    font-family: 'JetBrains Mono'; font-size: 10px; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--faint);
+    padding: 12px 14px 6px;
+  }
+  .cmdk-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 14px; border-radius: 5px; cursor: pointer;
+    color: var(--dim); text-decoration: none;
+  }
+  .cmdk-item.active { background: var(--bg-3); color: var(--accent); }
+  .cmdk-item .ci-icon { font-size: 18px; opacity: 0.9; }
+  .cmdk-item .ci-name {
+    font-family: 'Amiri'; font-size: 15px; font-weight: 700; color: var(--ink);
+  }
+  .cmdk-item.active .ci-name { color: var(--accent); }
+  .cmdk-item .ci-cat {
+    font-family: 'JetBrains Mono'; font-size: 10px; color: var(--faint);
+    letter-spacing: 0.1em; text-transform: uppercase; margin-left: auto;
+  }
+  [dir="rtl"] .cmdk-item .ci-cat { margin-left: 0; margin-right: auto; }
+  .cmdk-empty {
+    padding: 32px; text-align: center; color: var(--faint);
+    font-style: italic;
+  }
+
+  /* ═══ Shared content styles ═══ */
+  .section-num { display: none; }
+  h2 {
+    font-family: 'Righteous'; font-weight: 400;
+    font-size: 38px; line-height: 1.05; margin-bottom: 22px; color: var(--ink);
+  }
+  [data-theme="retro"] h2 { font-family: 'Orbitron'; }
+  h3 {
+    font-family: 'Amiri'; font-weight: 700;
+    font-size: 24px; line-height: 1.2; margin-top: 38px; margin-bottom: 12px; color: var(--ink);
+  }
+  h4 {
+    font-family: 'JetBrains Mono'; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent); margin-top: 26px; margin-bottom: 12px;
+  }
+  p { margin-bottom: 16px; }
+  strong { color: var(--accent); font-weight: 600; }
+  em { font-family: 'Amiri'; font-style: italic; color: var(--dim); }
+  a.content-link, .content-pane a { transition: all 0.15s; }
+  a { color: var(--accent); text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+    text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--accent); color: var(--accent-2); }
+
+  code {
+    font-family: 'JetBrains Mono'; font-size: 0.88em;
+    background: var(--bg-3); color: var(--accent);
+    padding: 2px 7px; border-radius: 3px; border: 1px solid var(--line);
+  }
+
+  .code-wrap { position: relative; margin: 20px 0; }
+  .code-label {
+    position: absolute; top: 0; left: 16px;
+    font-family: 'JetBrains Mono'; font-size: 10px;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--faint); background: var(--bg-2);
+    padding: 3px 10px; transform: translateY(-50%);
+    border: 1px solid var(--line); border-radius: 2px; z-index: 2;
+  }
+  .copy-btn {
+    position: absolute; top: 10px; right: 10px; z-index: 3;
+    background: var(--bg-3); border: 1px solid var(--line);
+    color: var(--dim); font-family: 'JetBrains Mono';
+    font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 5px 10px; border-radius: 3px; cursor: pointer;
+    transition: all 0.15s; display: flex; align-items: center; gap: 6px;
+  }
+  .copy-btn:hover { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .copy-btn.copied { background: var(--accent-2); color: var(--bg); border-color: var(--accent-2); }
+  .copy-btn svg { width: 12px; height: 12px; fill: currentColor; }
+  pre {
+    background: var(--bg-2); border: 1px solid var(--line);
+    border-left: 3px solid var(--accent); border-radius: 4px;
+    padding: 22px 24px; overflow-x: auto; margin: 0;
+    direction: ltr; text-align: left;
+  }
+  pre code {
+    background: none; border: none; padding: 0;
+    color: var(--ink); font-size: 13px; line-height: 1.75;
+  }
+  .kw { color: color-mix(in srgb, var(--accent) 80%, white); }
+  .str { color: color-mix(in srgb, var(--accent-2) 80%, white); }
+  .num-t { color: var(--accent); opacity: 0.85; }
+  .key { color: var(--accent); }
+  .cmt { color: var(--faint); font-style: italic; }
+
+  .table-wrap { margin: 20px 0; overflow-x: auto; border: 1px solid var(--line); border-radius: 5px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  [dir="rtl"] th, [dir="rtl"] td { text-align: right; }
+  th {
+    font-family: 'JetBrains Mono'; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--dim); background: var(--bg-2);
+  }
+  td code { font-size: 12px; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+
+  ul, ol { margin: 12px 0 20px 0; padding-left: 0; list-style: none; }
+  .content-pane ul li, .content-pane ol li { padding: 5px 0 5px 26px; position: relative; }
+  [dir="rtl"] .content-pane ul li, [dir="rtl"] .content-pane ol li { padding: 5px 26px 5px 0; }
+  .content-pane ul li::before {
+    content: '✦'; position: absolute; left: 0; color: var(--accent);
+    font-size: 0.85em;
+  }
+  [dir="rtl"] .content-pane ul li::before { left: auto; right: 0; }
+  .content-pane ol { counter-reset: item; }
+  .content-pane ol li { counter-increment: item; }
+  .content-pane ol li::before {
+    content: counter(item, decimal-leading-zero); position: absolute; left: 0;
+    color: var(--accent); font-family: 'JetBrains Mono';
+    font-size: 11px; top: 9px;
+  }
+  [dir="rtl"] .content-pane ol li::before { left: auto; right: 0; }
+
+  .callout {
+    background: var(--bg-2); border-left: 3px solid var(--accent);
+    padding: 16px 20px; margin: 20px 0; border-radius: 0 4px 4px 0;
+  }
+  [dir="rtl"] .callout { border-left: none; border-right: 3px solid var(--accent); border-radius: 4px 0 0 4px; }
+  .callout.tip { border-left-color: var(--accent-2); }
+  [dir="rtl"] .callout.tip { border-right-color: var(--accent-2); }
+  .callout-label {
+    font-family: 'JetBrains Mono'; font-size: 10px;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 6px; font-weight: 700;
+  }
+  .callout.tip .callout-label { color: var(--accent-2); }
+
+  .model-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px; margin: 20px 0;
+  }
+  a.model-card {
+    background: var(--bg-2); border: 1px solid var(--line);
+    border-radius: 5px; padding: 16px 18px;
+    transition: all 0.18s; display: block;
+    text-decoration: none; color: inherit;
+  }
+  a.model-card:hover {
+    border-color: var(--accent); transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  }
+  .model-card .name {
+    font-family: 'Amiri'; font-size: 18px; font-weight: 700; margin-bottom: 2px; color: var(--ink);
+  }
+  .model-card .maker {
+    font-family: 'JetBrains Mono'; font-size: 10px;
+    color: var(--faint); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px;
+  }
+  .model-card .desc { font-size: 13px; color: var(--dim); line-height: 1.55; }
+  .model-card .cmd {
+    margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line);
+    font-family: 'JetBrains Mono'; font-size: 11.5px; color: var(--accent);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .model-card .cmd::before { content: '→'; opacity: 0.6; }
+  [dir="rtl"] .model-card .cmd::before { content: '←'; }
+
+  .use-case {
+    background: var(--bg-2); border: 1px solid var(--line);
+    border-radius: 5px; padding: 20px 22px; margin-bottom: 12px;
+  }
+  .use-case .number {
+    font-family: 'Amiri'; font-weight: 700; font-size: 32px;
+    line-height: 1; color: var(--accent); margin-bottom: 4px; font-style: italic;
+  }
+  .use-case .title {
+    font-family: 'Amiri'; font-size: 20px; font-weight: 700; margin-bottom: 6px;
+  }
+  .use-case p { font-size: 14px; color: var(--dim); margin-bottom: 0; }
+
+  .idea-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 20px 0; }
+  .idea {
+    background: var(--bg-2); border: 1px solid var(--line);
+    border-radius: 6px; padding: 18px 20px; transition: all 0.18s;
+  }
+  .idea:hover { border-color: var(--accent-2); }
+  .idea-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+  .idea-badge {
+    font-family: 'JetBrains Mono'; font-size: 10px;
+    letter-spacing: 0.15em; color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    padding: 3px 8px; border-radius: 3px; text-transform: uppercase;
+  }
+  .idea-title {
+    font-family: 'Amiri'; font-size: 20px; font-weight: 700; color: var(--ink);
+  }
+  .idea-desc { color: var(--dim); font-size: 14px; margin-bottom: 12px; }
+
+  .hw-tier {
+    padding: 16px 20px; background: var(--bg-2); border: 1px solid var(--line);
+    border-radius: 5px; margin-bottom: 10px; display: flex; gap: 20px;
+    align-items: center; flex-wrap: wrap;
+  }
+  .hw-tier .label {
+    font-family: 'JetBrains Mono'; font-size: 10.5px;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent); min-width: 110px;
+  }
+  .hw-tier .desc { flex: 1; min-width: 240px; font-size: 14px; color: var(--ink); }
+  .hw-tier .desc strong {
+    display: block; font-family: 'Amiri'; font-size: 17px;
+    font-weight: 700; color: var(--ink); margin-bottom: 3px;
+  }
+
+  /* ═══ FAQ accordion ═══ */
+  .faq-list { margin: 20px 0; }
+  .faq-list details {
+    background: var(--bg-2); border: 1px solid var(--line);
+    border-radius: 6px; margin-bottom: 10px; overflow: hidden;
+    transition: border-color 0.18s, box-shadow 0.18s;
+  }
+  .faq-list details[open] {
+    border-color: var(--accent);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  }
+  .faq-list summary {
+    padding: 16px 48px 16px 20px; cursor: pointer;
+    font-family: 'Amiri', serif; font-size: 17px; font-weight: 700;
+    color: var(--ink); list-style: none; position: relative;
+    transition: color 0.15s;
+  }
+  [dir="rtl"] .faq-list summary { padding: 16px 20px 16px 48px; }
+  .faq-list summary::-webkit-details-marker { display: none; }
+  .faq-list summary::marker { display: none; }
+  .faq-list summary:hover { color: var(--accent); }
+  .faq-list summary::after {
+    content: '+'; position: absolute; top: 50%; right: 20px;
+    transform: translateY(-50%);
+    font-family: 'JetBrains Mono', monospace; font-size: 22px;
+    font-weight: 400; color: var(--accent); line-height: 1;
+    transition: transform 0.2s;
+  }
+  [dir="rtl"] .faq-list summary::after { right: auto; left: 20px; }
+  .faq-list details[open] summary::after {
+    content: '−'; transform: translateY(-50%) rotate(180deg);
+  }
+  .faq-list .faq-body {
+    padding: 4px 20px 18px; color: var(--dim); font-size: 14.5px;
+    line-height: 1.65; border-top: 1px dashed var(--line);
+    margin-top: 4px;
+  }
+  .faq-list .faq-body p { margin-bottom: 10px; }
+  .faq-list .faq-body p:last-child { margin-bottom: 0; }
+  .faq-list .faq-body code { font-size: 12.5px; }
+
+
+  footer {
+    border-top: 1px solid var(--line); padding: 32px 28px;
+    text-align: center; max-width: 1280px; margin: 0 auto;
+  }
+  .footer-ornament {
+    font-family: 'Amiri'; font-size: 22px;
+    color: var(--accent); margin-bottom: 10px; font-style: italic;
+  }
+  .footer-row {
+    display: flex; gap: 18px; justify-content: center; align-items: center;
+    font-family: 'JetBrains Mono'; font-size: 11px;
+    color: var(--faint); flex-wrap: wrap;
+  }
+  .pixel-pet {
+    font-size: 20px; display: inline-block; cursor: pointer;
+    animation: petBounce 2s ease-in-out infinite;
+  }
+  @keyframes petBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+  .hijri { font-family: 'Amiri'; font-size: 12.5px; color: var(--dim); font-style: italic; }
+
+  /* Matrix easter egg */
+  #matrix { position: fixed; inset: 0; z-index: 9998; pointer-events: none; display: none; }
+  #matrix.active { display: block; }
+
+  /* ═══ Mobile ═══ */
+  @media (max-width: 900px) {
+    .reader { grid-template-columns: 1fr; }
+    .sidebar {
+      position: fixed; top: 52px; left: -100%; z-index: 80;
+      width: 280px; background: var(--bg); box-shadow: 4px 0 20px rgba(0,0,0,0.3);
+      transition: left 0.3s; border-right: 1px solid var(--line);
+    }
+    .sidebar.open { left: 0; }
+    [dir="rtl"] .sidebar { left: auto; right: -100%; box-shadow: -4px 0 20px rgba(0,0,0,0.3); }
+    [dir="rtl"] .sidebar.open { right: 0; }
+    .content-pane { padding: 18px 20px 60px; }
+    .sidebar-toggle {
+      position: fixed; bottom: 24px; right: 24px; z-index: 70;
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--accent); color: var(--bg); border: none;
+      font-size: 22px; cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+    [dir="rtl"] .sidebar-toggle { right: auto; left: 24px; }
+  }
+  @media (min-width: 901px) { .sidebar-toggle { display: none; } }
+  @media (max-width: 640px) {
+    .topbar { padding: 10px 16px; gap: 10px; }
+    h1 { font-size: 36px; }
+    h2 { font-size: 28px; }
+    .landing { padding: 24px 18px 60px; }
+    .hw-tier { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .section-nav { grid-template-columns: 1fr; }
+    .cmdk { max-height: 80vh; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Splash -->
+<div id="splash" onclick="dismissSplash()">
+  <div class="splash-logo">🛠️</div>
+  <div class="splash-tag" id="splash-tag">Workshop-DIY</div>
+  <div class="splash-sub" id="splash-sub">Local AI · Field Guide</div>
+  <div class="splash-tap">tap to enter</div>
+</div>
+
+<!-- Bismillah -->
+<div class="bismillah" id="bismillah">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+
+<!-- Top bar -->
+<div class="topbar">
+  <a class="brand" href="#"><span class="logo">🛠️</span><span>Replit · Field Guide</span></a>
+  <div class="controls">
+    <span class="status-pill"><span class="status-dot"></span><span id="status-text">Ready</span></span>
+    <button class="control-btn" onclick="openCmdk()" title="Search"><span>⌕</span><span data-i18n="search_btn">Search</span><kbd>⌘K</kbd></button>
+    <div class="control-group">
+      <button class="control-btn" onclick="toggleThemeMenu()" id="theme-current">🎨 Mosque Gold</button>
+      <div id="theme-menu"></div>
+    </div>
+    <div class="control-group" style="display:flex;gap:4px">
+      <button class="control-btn" data-lang="en" onclick="setLang('en')">EN</button>
+      <button class="control-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
+      <button class="control-btn" data-lang="ar" onclick="setLang('ar')">AR</button>
+    </div>
+    <button class="control-btn active" id="sound-btn" onclick="toggleSound()" title="Sound">♪</button>
+  </div>
+</div>
+
+<main>
+
+<!-- LANDING VIEW -->
+<div class="landing" id="view-landing">
+  <div class="hero">
+    <div class="eyebrow" id="eyebrow">Workshop-DIY · Replit Field Guide · April 2026</div>
+    <h1 id="title"></h1>
+    <p class="tagline" id="tagline"></p>
+  </div>
+
+  <div class="quickstart">
+    <h3 id="qs-title">Up and running in 60 seconds</h3>
+    <p id="qs-desc">Three commands. Every one is click-to-copy.</p>
+    <div class="qs-steps">
+      <div class="qs-step">
+        <div class="qs-step-num" id="qs-s1">01 · SIGN UP</div>
+        <div class="qs-step-code"><span>replit.com/signup</span><button onclick="window.open('https://replit.com/signup','_blank')">↗</button></div>
+      </div>
+      <div class="qs-step">
+        <div class="qs-step-num" id="qs-s2">02 · DESCRIBE</div>
+        <div class="qs-step-code"><span>"Build me a…"</span><button onclick="copyText(this,'Build me a task tracker with login, dashboard, and Postgres')">⧉</button></div>
+      </div>
+      <div class="qs-step">
+        <div class="qs-step-num" id="qs-s3">03 · DEPLOY</div>
+        <div class="qs-step-code"><span>click Deploy → pick type</span><button onclick="window.open('https://docs.replit.com/cloud-services/deployments','_blank')">↗</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="browse-header">
+    <h2 id="browse-title">Browse the guide</h2>
+    <p id="browse-desc">Pick a card to dive in. Press <kbd>⌘K</kbd> anytime to search.</p>
+  </div>
+
+  <div class="cat-group" data-cat="start">
+  <div class="cat-header"><span class="cat-icon">🌱</span><span class="cat-name">Start here</span><span class="cat-desc">Ship your first app in minutes</span></div>
+  <div class="tile-row">
+    <a class="tile" href="#faq" data-sid="faq"><span class="tile-icon">❓</span><span class="tile-name">FAQ</span><span class="tile-desc">The questions everyone asks first</span></a>
+    <a class="tile" href="#what-is" data-sid="what-is"><span class="tile-icon">🧭</span><span class="tile-name">What Replit is</span><span class="tile-desc">Browser IDE meets autonomous AI agent</span></a>
+    <a class="tile" href="#signup" data-sid="signup"><span class="tile-icon">⬇️</span><span class="tile-name">Sign up</span><span class="tile-desc">Get to a working Repl in 60 seconds</span></a>
+    <a class="tile" href="#interface" data-sid="interface"><span class="tile-icon">🖥️</span><span class="tile-name">The workspace</span><span class="tile-desc">A tour of the editor, shell, and tools</span></a>
+    <a class="tile" href="#pricing" data-sid="pricing"><span class="tile-icon">💳</span><span class="tile-name">Pricing & credits</span><span class="tile-desc">Starter, Core, Pro, and how credits work</span></a>
+  </div>
+</div>
+<div class="cat-group" data-cat="agent">
+  <div class="cat-header"><span class="cat-icon">🤖</span><span class="cat-name">Agent</span><span class="cat-desc">The autonomous builder</span></div>
+  <div class="tile-row">
+    <a class="tile" href="#agent" data-sid="agent"><span class="tile-icon">✨</span><span class="tile-name">Agent 4</span><span class="tile-desc">Describe, deploy, done</span></a>
+    <a class="tile" href="#agent-modes" data-sid="agent-modes"><span class="tile-icon">⚡</span><span class="tile-name">Effort modes</span><span class="tile-desc">Economy, Power, Turbo, Extended Thinking</span></a>
+  </div>
+</div>
+<div class="cat-group" data-cat="work">
+  <div class="cat-header"><span class="cat-icon">🧱</span><span class="cat-name">Workspace</span><span class="cat-desc">Your coding surface</span></div>
+  <div class="tile-row">
+    <a class="tile" href="#repls" data-sid="repls"><span class="tile-icon">📦</span><span class="tile-name">Repls</span><span class="tile-desc">Projects, forking, privacy</span></a>
+    <a class="tile" href="#templates" data-sid="templates"><span class="tile-icon">🎨</span><span class="tile-name">Templates</span><span class="tile-desc">Start fast from known-good setups</span></a>
+    <a class="tile" href="#shell-packages" data-sid="shell-packages"><span class="tile-icon">⌨️</span><span class="tile-name">Shell & packages</span><span class="tile-desc">Terminal, dependencies, Nix config</span></a>
+  </div>
+</div>
+<div class="cat-group" data-cat="data">
+  <div class="cat-header"><span class="cat-icon">💾</span><span class="cat-name">Data</span><span class="cat-desc">State that survives restart</span></div>
+  <div class="tile-row">
+    <a class="tile" href="#secrets" data-sid="secrets"><span class="tile-icon">🔐</span><span class="tile-name">Secrets</span><span class="tile-desc">Env vars, API keys, deployment sync</span></a>
+    <a class="tile" href="#replit-db" data-sid="replit-db"><span class="tile-icon">🗃️</span><span class="tile-name">Replit DB</span><span class="tile-desc">Simple key-value store, built in</span></a>
+    <a class="tile" href="#postgres" data-sid="postgres"><span class="tile-icon">🐘</span><span class="tile-name">PostgreSQL</span><span class="tile-desc">Real relational database, one click</span></a>
+    <a class="tile" href="#object-storage" data-sid="object-storage"><span class="tile-icon">🗂️</span><span class="tile-name">Object storage</span><span class="tile-desc">Files, uploads, images</span></a>
+  </div>
+</div>
+<div class="cat-group" data-cat="deploy">
+  <div class="cat-header"><span class="cat-icon">🚀</span><span class="cat-name">Deploy</span><span class="cat-desc">Four ways to go live</span></div>
+  <div class="tile-row">
+    <a class="tile" href="#deploy-overview" data-sid="deploy-overview"><span class="tile-icon">🗺️</span><span class="tile-name">Deployment overview</span><span class="tile-desc">Pick the right type for your app</span></a>
+    <a class="tile" href="#autoscale" data-sid="autoscale"><span class="tile-icon">📈</span><span class="tile-name">Autoscale</span><span class="tile-desc">Scale-to-zero, traffic-based pricing</span></a>
+    <a class="tile" href="#static" data-sid="static"><span class="tile-icon">📄</span><span class="tile-name">Static</span><span class="tile-desc">Free hosting for sites and SPAs</span></a>
+    <a class="tile" href="#reserved-vm" data-sid="reserved-vm"><span class="tile-icon">🖥️</span><span class="tile-name">Reserved VM</span><span class="tile-desc">Always-on, flat monthly</span></a>
+    <a class="tile" href="#scheduled" data-sid="scheduled"><span class="tile-icon">⏰</span><span class="tile-name">Scheduled</span><span class="tile-desc">Cron jobs for scrapers and reports</span></a>
+  </div>
+</div>
+<div class="cat-group featured" data-cat="recipes">
+  <div class="cat-header"><span class="cat-icon">💡</span><span class="cat-name">Build</span><span class="cat-desc">Agent prompts that produce real things</span></div>
+  <div class="tile-row">
+    <a class="tile" href="#recipes" data-sid="recipes"><span class="tile-icon">⭐</span><span class="tile-name">Build recipes</span><span class="tile-desc">Full prompts: SaaS, bots, webhooks, landing, dashboard</span></a>
+    <a class="tile" href="#gallery" data-sid="gallery"><span class="tile-icon">🎨</span><span class="tile-name">Generation gallery</span><span class="tile-desc">Examples by type: anim, web, game, mobile, video, tool, creative</span></a>
+  </div>
+</div>
+<div class="cat-group" data-cat="collab">
+  <div class="cat-header"><span class="cat-icon">🤝</span><span class="cat-name">Collaborate & integrate</span><span class="cat-desc">Teams, services, the outside world</span></div>
+  <div class="tile-row">
+    <a class="tile" href="#multiplayer" data-sid="multiplayer"><span class="tile-icon">👥</span><span class="tile-name">Multiplayer</span><span class="tile-desc">Google-Docs-style co-editing</span></a>
+    <a class="tile" href="#integrations" data-sid="integrations"><span class="tile-icon">🔌</span><span class="tile-name">Integrations</span><span class="tile-desc">100+ connectors: Stripe, Notion, OpenAI, etc.</span></a>
+  </div>
+</div>
+<div class="cat-group" data-cat="ref">
+  <div class="cat-header"><span class="cat-icon">📚</span><span class="cat-name">Reference</span><span class="cat-desc">The last page you need</span></div>
+  <div class="tile-row">
+    <a class="tile" href="#replit-api" data-sid="replit-api"><span class="tile-icon">🌐</span><span class="tile-name">API & CLI</span><span class="tile-desc">Automate Replit itself</span></a>
+    <a class="tile" href="#resources" data-sid="resources"><span class="tile-icon">🔗</span><span class="tile-name">Resources</span><span class="tile-desc">Docs, blog, community, help</span></a>
+  </div>
+</div>
+</div>
+
+<!-- READER VIEW -->
+<div class="reader hidden" id="view-reader">
+  <nav class="sidebar-nav">
+<a class="sidebar-home" href="#">🏠 <span data-i18n="back_home">← Home</span></a>
+<div class="side-group" data-cat="start">
+  <div class="side-cat"><span>🌱</span>Start here</div>
+  <div class="side-items">
+    <a class="side-item" href="#faq" data-sid="faq"><span class="side-icon">❓</span>FAQ</a>
+    <a class="side-item" href="#what-is" data-sid="what-is"><span class="side-icon">🧭</span>What Replit is</a>
+    <a class="side-item" href="#signup" data-sid="signup"><span class="side-icon">⬇️</span>Sign up</a>
+    <a class="side-item" href="#interface" data-sid="interface"><span class="side-icon">🖥️</span>The workspace</a>
+    <a class="side-item" href="#pricing" data-sid="pricing"><span class="side-icon">💳</span>Pricing & credits</a>
+  </div>
+</div>
+<div class="side-group" data-cat="agent">
+  <div class="side-cat"><span>🤖</span>Agent</div>
+  <div class="side-items">
+    <a class="side-item" href="#agent" data-sid="agent"><span class="side-icon">✨</span>Agent 4</a>
+    <a class="side-item" href="#agent-modes" data-sid="agent-modes"><span class="side-icon">⚡</span>Effort modes</a>
+  </div>
+</div>
+<div class="side-group" data-cat="work">
+  <div class="side-cat"><span>🧱</span>Workspace</div>
+  <div class="side-items">
+    <a class="side-item" href="#repls" data-sid="repls"><span class="side-icon">📦</span>Repls</a>
+    <a class="side-item" href="#templates" data-sid="templates"><span class="side-icon">🎨</span>Templates</a>
+    <a class="side-item" href="#shell-packages" data-sid="shell-packages"><span class="side-icon">⌨️</span>Shell & packages</a>
+  </div>
+</div>
+<div class="side-group" data-cat="data">
+  <div class="side-cat"><span>💾</span>Data</div>
+  <div class="side-items">
+    <a class="side-item" href="#secrets" data-sid="secrets"><span class="side-icon">🔐</span>Secrets</a>
+    <a class="side-item" href="#replit-db" data-sid="replit-db"><span class="side-icon">🗃️</span>Replit DB</a>
+    <a class="side-item" href="#postgres" data-sid="postgres"><span class="side-icon">🐘</span>PostgreSQL</a>
+    <a class="side-item" href="#object-storage" data-sid="object-storage"><span class="side-icon">🗂️</span>Object storage</a>
+  </div>
+</div>
+<div class="side-group" data-cat="deploy">
+  <div class="side-cat"><span>🚀</span>Deploy</div>
+  <div class="side-items">
+    <a class="side-item" href="#deploy-overview" data-sid="deploy-overview"><span class="side-icon">🗺️</span>Deployment overview</a>
+    <a class="side-item" href="#autoscale" data-sid="autoscale"><span class="side-icon">📈</span>Autoscale</a>
+    <a class="side-item" href="#static" data-sid="static"><span class="side-icon">📄</span>Static</a>
+    <a class="side-item" href="#reserved-vm" data-sid="reserved-vm"><span class="side-icon">🖥️</span>Reserved VM</a>
+    <a class="side-item" href="#scheduled" data-sid="scheduled"><span class="side-icon">⏰</span>Scheduled</a>
+  </div>
+</div>
+<div class="side-group" data-cat="recipes">
+  <div class="side-cat"><span>💡</span>Build</div>
+  <div class="side-items">
+    <a class="side-item" href="#recipes" data-sid="recipes"><span class="side-icon">⭐</span>Build recipes</a>
+    <a class="side-item" href="#gallery" data-sid="gallery"><span class="side-icon">🎨</span>Generation gallery</a>
+  </div>
+</div>
+<div class="side-group" data-cat="collab">
+  <div class="side-cat"><span>🤝</span>Collaborate & integrate</div>
+  <div class="side-items">
+    <a class="side-item" href="#multiplayer" data-sid="multiplayer"><span class="side-icon">👥</span>Multiplayer</a>
+    <a class="side-item" href="#integrations" data-sid="integrations"><span class="side-icon">🔌</span>Integrations</a>
+  </div>
+</div>
+<div class="side-group" data-cat="ref">
+  <div class="side-cat"><span>📚</span>Reference</div>
+  <div class="side-items">
+    <a class="side-item" href="#replit-api" data-sid="replit-api"><span class="side-icon">🌐</span>API & CLI</a>
+    <a class="side-item" href="#resources" data-sid="resources"><span class="side-icon">🔗</span>Resources</a>
+  </div>
+</div>
+</nav>
+  <div class="content-pane">
+    <article class="section-article" data-section="faq">
+  <div class="breadcrumb"><a href="#" class="crumb" data-i18n="back_home">← Home</a><span class="crumb-sep">/</span><span class="crumb-cat">Start here</span></div>
+
+  <span class="section-num">§ FAQ</span>
+  <h2>Frequently asked questions</h2>
+  <p>The questions everyone asks first. Short, honest answers — click any question to expand.</p>
+
+  <div class="faq-list">
+
+    <details>
+      <summary>Is Replit free?</summary>
+      <div class="faq-body">
+        <p>Yes — the Starter tier is $0/month forever. You get a capped daily Agent budget, one free static deployment, public apps only, and the full browser IDE with 50+ languages.</p>
+        <p>Full Agent access and private apps start at Core ($20/mo). See <a href="#pricing">§ pricing</a> for the full breakdown.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>What is Replit Agent, really?</summary>
+      <div class="faq-body">
+        <p>An autonomous AI coder. You describe an app in plain English — "a task tracker with login and a dashboard" — and Agent writes the code, configures the database, installs dependencies, tests itself, and deploys a live URL. Agent 4 (March 2026) works autonomously for up to 200 minutes, runs tasks in parallel, and can spawn subagents. Powered by Claude Sonnet 4.0.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Do I need to know how to code?</summary>
+      <div class="faq-body">
+        <p>No. Agent will build working apps from your descriptions alone. That said, apps that need real architecture, performance work, or unusual integrations still benefit from someone who can read the code and guide Agent. Non-devs ship MVPs here all the time; pros use it for prototypes and bots.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>What are credits and how do they work?</summary>
+      <div class="faq-body">
+        <p>Replit uses an effort-based model. Credits power three things: Agent calls, deployments, and compute. Core comes with $20/month in credits; Pro gets pooled credits across 15 builders with one-month rollover. When you run out, you can top up a pack or switch to pay-as-you-go overage.</p>
+        <p>The three Agent <strong>effort modes</strong> — Economy, Power, Turbo — control how many credits each task burns. See <a href="#agent-modes">§ effort modes</a>.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Can I use Replit offline?</summary>
+      <div class="faq-body">
+        <p>No. Replit is a cloud platform — the IDE, compute, database, and Agent all run on their infrastructure (Google Cloud). If you lose internet, you lose access. For offline coding, you'd use a local editor like VS Code or Cursor.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Is my code private?</summary>
+      <div class="faq-body">
+        <p>On Starter, no — all Repls are public. On Core and above, Repls are private by default. Enterprise adds SSO/SAML, SOC 2 compliance, RBAC, and the option to prevent code export.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Which deployment type should I pick?</summary>
+      <div class="faq-body">
+        <p>Quick rule: <strong>Static</strong> for portfolios, blogs, SPAs (free with any plan). <strong>Autoscale</strong> for web apps with variable traffic — scales to zero when idle. <strong>Reserved VM</strong> for bots, long-running services, and APIs that need to stay warm. <strong>Scheduled</strong> for cron-like jobs. Full tree in <a href="#deploy-overview">§ deployment overview</a>.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Can I connect a custom domain?</summary>
+      <div class="faq-body">
+        <p>Yes. On paid plans you can map a custom domain to any deployment type. Replit also sells domains directly inside the workspace since July 2025 — pick a name, pay, and it's attached automatically.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>How do I move my code off Replit?</summary>
+      <div class="faq-body">
+        <p>Every Repl can be downloaded as a zip or pushed to GitHub. Use the "Download as zip" menu, or connect a GitHub account and sync. Code is yours — there's no lock-in on the files themselves, though you'll need to replicate the Nix environment and the hosting if you want to run it elsewhere.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Does Replit work on mobile?</summary>
+      <div class="faq-body">
+        <p>Yes. There are official iOS and Android apps, plus the web IDE is responsive. The mobile experience is best for editing, running, and chatting with Agent — heavy work is still easier on desktop.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Can Agent connect to my database or API?</summary>
+      <div class="faq-body">
+        <p>Yes. Agent supports 100+ integrations out of the box — Stripe, OpenAI, Notion, Google Workspace, Slack, PayPal, Salesforce, BigQuery, Snowflake, Databricks, and more. When Agent needs one, it'll ask for the credentials and wire them through Secrets automatically. See <a href="#integrations">§ integrations</a>.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>What's the difference between Core and Pro?</summary>
+      <div class="faq-body">
+        <p><strong>Core ($20/mo):</strong> one builder, 5 collaborators, $20 monthly credits, unlimited workspaces, full Agent with Economy + Power modes.</p>
+        <p><strong>Pro ($100/mo):</strong> up to 15 builders, pooled credits with tiered discounts, one-month credit rollover, <strong>Turbo Mode</strong>, priority support, private deployments, RBAC.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Can I use Replit commercially?</summary>
+      <div class="faq-body">
+        <p>Yes. All plans allow commercial use. Code you write is yours, deployments you publish can serve customers, and Replit's terms don't claim rights to your output. Enterprise is the right tier for regulated industries that need SSO, SOC 2, or VPC isolation.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>What's the uptime / reliability story?</summary>
+      <div class="faq-body">
+        <p>Deployments run on Google Cloud Platform. Replit publishes a live status page at <a href="https://status.replit.com" target="_blank">status.replit.com</a>. Reserved VMs are the most reliable for production because they don't scale to zero — no cold starts. Autoscale is great for traffic but comes with a cold-start penalty after idle.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Does it replace Cursor or VS Code?</summary>
+      <div class="faq-body">
+        <p>For different jobs. Replit wins on "zero setup, agent-first, deploy anywhere" — ideal for prototypes, bots, MVPs, and teaching. Cursor and VS Code win on deep editing power, local control, and complex production codebases. Many developers use both: Cursor for their main repo, Replit for quick experiments and bot deployments.</p>
+      </div>
+    </details>
+
+  </div>
+
+  <div class="section-nav">
+    <span></span>
+    <a class="sn-btn sn-next" href="#what-is"><span class="sn-label" data-i18n="next">Next</span><span class="sn-name">What Replit is</span></a>
+  </div>
+</article>
+<article class="section-article" data-section="what-is">
+  <div class="breadcrumb"><a href="#" class="crumb" data-i18n="back_home">← Home</a><span class="crumb-sep">/</span><span class="crumb-cat">Start here</span></div>
+
+  <span class="section-num">§ 01</span>
+  <h2>What Replit is</h2>
+  <p>Replit is a browser-based coding platform with an autonomous AI agent bolted on. You open a URL, describe an app, and a few minutes later there's a live deployment at <code>yourapp.replit.app</code> — no terminal, no local install, no Git config, no DNS setup.</p>
+  <p>Founded in 2016 by <a href="https://x.com/amasad" target="_blank">Amjad Masad</a>, Haya Odeh (COO), and Faris Masad. In January 2026 it raised $250 million at a $3 billion valuation — roughly triple its 2023 price. The flagship product is <strong>Replit Agent 4</strong> (March 2026), powered by <a href="https://docs.claude.com" target="_blank">Claude Sonnet 4.0</a>, which works autonomously for up to 200 minutes and spawns subagents for specialized tasks.</p>
+
+  <h3>What you actually get</h3>
+  <ul>
+    <li><strong>The IDE</strong> — code editor, file tree, terminal/shell, console. 50+ languages with pre-configured environments.</li>
+    <li><strong>Agent 4</strong> — describe an app, it writes, tests, and deploys it. Parallel tasks, branching, built-in collaboration.</li>
+    <li><strong>Real-time multiplayer</strong> — Google-Docs-style co-editing. Each user gets their own cursor.</li>
+    <li><strong>Deployments</strong> — four types (Static, Autoscale, Reserved VM, Scheduled) running on Google Cloud Platform.</li>
+    <li><strong>Built-in services</strong> — Replit Auth, Replit DB (key-value), PostgreSQL, Object Storage, Secrets manager.</li>
+    <li><strong>Integrations</strong> — 100+ connectors (Stripe, Notion, OpenAI, Slack, Figma, BigQuery…).</li>
+  </ul>
+
+  <div class="callout tip">
+    <div class="callout-label">Who it's for</div>
+    <p style="margin:0;">Beginners who want to code without setup pain. Hobbyists shipping weekend projects. Designers and PMs prototyping without devs. Developers building bots, webhooks, and MVPs where "zero to deployed URL" matters more than deep IDE tooling.</p>
+  </div>
+
+  <div class="section-nav">
+    <a class="sn-btn sn-prev" href="#faq"><span class="sn-label" data-i18n="prev">Previous</span><span class="sn-name">FAQ</span></a>
+    <a class="sn-btn sn-next" href="#signup"><span class="sn-label" data-i18n="next">Next</span><span class="sn-name">Sign up</span></a>
+  </div>
+</article>
+<article class="section-article" data-section="signup">
+  <div class="breadcrumb"><a href="#" class="crumb" data-i18n="back_home">← Home</a><span class="crumb-sep">/</span><span class="crumb-cat">Start here</span></div>
+
+  <span class="section-num">§ 02</span>
+  <h2>Sign up &amp; first Repl</h2>
+  <p>Go to <a href="https://replit.com/signup" target="_blank">replit.com/signup</a>. Email or Google/GitHub OAuth. No credit card needed for the free tier.</p>
+
+  <h4>What you get on Starter (free)</h4>
+  <ul>
+    <li>Full IDE access, 50+ languages, unlimited Repls</li>
+    <li>Daily Agent credit cap — limited but enough to try</li>
+    <li>One free Static deployment</li>
+    <li>Public apps only (anyone can view and fork)</li>
+    <li>Community features: bounties, templates, comments</li>
+  </ul>
+
+  <h4>First-Repl options</h4>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Path</th><th>Best for</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Describe to Agent</strong></td><td>You have an idea. Just tell Agent what to build.</td></tr>
+      <tr><td><strong>Pick a template</strong></td><td>You want a known-good starting point. See <a href="#templates">§ templates</a>.</td></tr>
+      <tr><td><strong>Fork a Repl</strong></td><td>You saw something cool on someone's profile. Click Fork.</td></tr>
+      <tr><td><strong>Blank with language</strong></td><td>You know what you're doing. Pick Python, Node, Go, etc.</td></tr>
+      <tr><td><strong>Import from GitHub</strong></td><td>You have an existing repo. Paste the URL.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout">
+    <div class="callout-label">Referral credits</div>
+    <p style="margin:0;">Since 2025, the referral program gives free-tier builders extra credits when friends sign up through their link. Worth sending your invite link around if you're on Starter and hitting daily caps.</p>
+  </div>
+
+  <div class="section-nav">
+    <a class="sn-btn sn-prev" href="#what-is"><span class="sn-label" data-i18n="prev">Previous</span><span class="sn-name">What Replit is</span></a>
+    <a class="sn-btn sn-next" href="#interface"><span class="sn-label" data-i18n="next">Next</span><span class="sn-name">The workspace</span></a>
+  </div>
+</article>
+<article class="section-article" data-section="interface">
+  <div class="breadcrumb"><a href="#" class="crumb" data-i18n="back_home">← Home</a><span class="crumb-sep">/</span><span class="crumb-cat">Start here</span></div>
+
+  <span class="section-num">§ 03</span>
+  <h2>The workspace</h2>
+  <p>Open any Repl and you'll see four main areas. This layout has been stable for years — once you know it, every Repl feels the same regardless of language.</p>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Area</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><strong>File tree</strong> (left)</td><td>Every file in your project. Right-click to create, rename, upload, or drag folders in.</td></tr>
+      <tr><td><strong>Editor</strong> (center)</td><td>Monaco editor — same engine as VS Code. Syntax highlight, autocomplete, inline AI suggestions, tabs, multi-cursor.</td></tr>
+      <tr><td><strong>Tools pane</strong> (right)</td><td>Tabbed: Console, Shell, Webview (live preview), Database, Secrets, Deployments, Agent chat, and more.</td></tr>
+      <tr><td><strong>Status bar</strong> (bottom)</td><td>Git branch, running process, sync status, invite collaborators.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h4>Tools launcher</h4>
+  <p>The magnifying glass at the top opens the tool launcher (or press <code>Ctrl+K</code>). Type what you need — "deployments", "secrets", "shell" — and it opens as a new tab. You can dock tools side-by-side by dragging tabs.</p>
+
+  <h4>Agent chat</h4>
+  <p>The Agent pane is usually open by default. Type a request, Agent plans, writes, runs, and iterates. It has full access to your files, shell, secrets, and deployment controls. Turn on <a href="#agent-modes">Extended Thinking</a> for tough architectural choices.</p>
+
+  <h4>Keyboard shortcuts worth learning</h4>
+  <div class="table-wrap">
+  <table>
+    <tbody>
+      <tr><td><code>Ctrl/⌘ + K</code></td><td>Open tool/command launcher</td></tr>
+      <tr><td><code>Ctrl/⌘ + Enter</code></td><td>Run the project</td></tr>
+      <tr><td><code>Ctrl/⌘ + .</code></td><td>Toggle the Agent panel</td></tr>
+      <tr><td><code>Ctrl/⌘ + P</code></td><td>Quick-open file</td></tr>
+      <tr><td><code>Ctrl/⌘ + Shift + F</code></td><td>Search across all files</td></tr>
+      <tr><td><code>Ctrl/⌘ + `</code></td><td>Focus the shell</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="section-nav">
+    <a class="sn-btn sn-prev" href="#signup"><span class="sn-label" data-i18n="prev">Previous</span><span class="sn-name">Sign up</span></a>
+    <a class="sn-btn sn-next" href="#pricing"><span class="sn-label" data-i18n="next">Next</span><span class="sn-name">Pricing & credits</span></a>
+  </div>
+</article>
+<article class="section-article" data-section="pricing">
+  <div class="breadcrumb"><a href="#" class="crumb" data-i18n="back_home">← Home</a><span class="crumb-sep">/</span><span class="crumb-cat">Start here</span></div>
+
+  <span class="section-num">§ 04</span>
+  <h2>Pricing &amp; credits</h2>
+  <p>Replit overhauled pricing in February 2026. The Teams tier was retired; Core got a price cut to $20/mo; Pro arrived at $100/mo with Turbo Mode. Current tiers:</p>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Plan</th><th>Price</th><th>What's included</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Starter</strong></td>
+        <td>$0/mo</td>
+        <td>Public apps only · daily Agent cap · 1 free static deployment · Economy mode</td>
+      </tr>
+      <tr>
+        <td><strong>Core</strong></td>
+        <td>$20/mo</td>
+        <td>Full Agent · $20 monthly credits · 5 collaborators · unlimited workspaces · private apps · Economy + Power modes</td>
+      </tr>
+      <tr>
+        <td><strong>Pro</strong></td>
+        <td>$100/mo</td>
+        <td>Up to 15 builders · pooled credits with tiered discounts · <strong>one-month credit rollover</strong> · <strong>Turbo Mode</strong> · priority support · private deployments · RBAC · centralized billing</td>
+      </tr>
+      <tr>
+        <td><strong>Enterprise</strong></td>
+        <td>custom</td>
+        <td>SSO/SAML · SOC 2 · private infrastructure · dedicated support · compliance controls</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Credits explained</h3>
+  <p>Credits are a prepaid balance that powers three things:</p>
+  <ul>
+    <li><strong>Agent runs</strong> — token usage × effort mode</li>
+    <li><strong>Deployments</strong> — compute-seconds for Autoscale/Scheduled, flat monthly for Reserved VM</li>
+    <li><strong>Outbound traffic</strong> above your plan's included allowance</li>
+  </ul>
+  <p>When credits run out, Replit switches to pay-as-you-go at per-unit rates, unless you buy a credit pack or disable overages. Pro's rollover means unused credits survive into the next month (one-month cap).</p>
+
+  <h3>Deployment pricing at a glance</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Type</th><th>Starts at</th><th>Pricing model</th></tr></thead>
+    <tbody>
+      <tr><td>Static</td><td>Free (with plan)</td><td>Included, pay only for excess transfer</td></tr>
+      <tr><td>Autoscale</td><td>$1/month equivalent</td><td>$0.000061/second, scales to zero</td></tr>
+      <tr><td>Scheduled</td><td>$0.10/month + seconds</td><td>$0.000061/second of run time</td></tr>
+      <tr><td>Reserved VM</td><td>$10–20/month</td><td>Flat, based on CPU/RAM tier</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout warn">
+    <div class="callout-label">Cost gotchas</div>
+    <p style="margin:0;">Outbound transfer over plan allowance, extra static deployments, big Autoscale traffic spikes, and Reserved VMs all stack on top of your plan. Check usage weekly if you're on Core — the dashboard has per-workspace tracking.</p>
+  </div>
+
+  <div class="section-nav">
+    <a class="sn-btn sn-prev" href="#interface"><span class="sn-label" data-i18n="prev">Previous</span><span class="sn-name">The workspace</span></a>
+    <a class="sn-btn sn-next" href="#agent"><span class="sn-label" data-i18n="next">Next</span><span class="sn-name">Agent 4</span></a>
+  </div>
+</article>
+<article class="section-article" data-section="agent">
+  <div class="breadcrumb"><a href="#" class="crumb" data-i18n="back_home">← Home</a><span class="crumb-sep">/</span><span class="crumb-cat">Agent</span></div>
+
+  <span class="section-num">§ 05</span>
+  <h2>Agent 4</h2>
+  <p>Agent is the reason you're probably here. It's an autonomous coding system that accepts natural-language requests and writes, tests, and ships software — no handholding required.</p>
+
+  <h3>What it can do</h3>
+  <ul>
+    <li><strong>Build full apps from a sentence</strong> — "Build a task tracker with login, dashboard, and Postgres" produces a working, deployed app in 10–30 minutes.</li>
+    <li><strong>Test itself</strong> — Agent 3+ runs its own code, catches errors, and fixes them before handing back.</li>
+    <li><strong>Run for up to 200 minutes</strong> autonomously on a single task.</li>
+    <li><strong>Spawn subagents</strong> for specialized parallel work (e.g., one for frontend, one for backend, one for tests).</li>
+    <li><strong>Parallel tasks &amp; branching</strong> (Agent 4, March 2026) — submit multiple requests out of order; Agent sequences and runs them.</li>
+    <li><strong>Design Mode</strong> (November 2025) — generate interactive designs in under 2 minutes before writing code.</li>
+    <li><strong>Fast Build</strong> (December 2025) — high-fidelity full app builds in minutes.</li>
+    <li><strong>Web search</strong> — Agent will browse for current info when your request needs it.</li>
+  </ul>
+
+  <h3>How to use it well</h3>
+  <ol>
+    <li><strong>Describe the <em>outcome</em>, not the implementation.</strong> "A Discord bot that posts daily weather for our team channel" works better than "Write me a discord.py script with a cron loop."</li>
+    <li><strong>Name the services you want.</strong> "Use Postgres" or "Use Stripe Checkout" or "Use Replit Auth" — Agent wires them up.</li>
+    <li><strong>Iterate in conversation.</strong> After the first build, ask for changes: "Add filtering by tag", "Make it mobile-responsive", "Switch to dark theme." Agent edits the existing code.</li>
+    <li><strong>Check point previews and time travel.</strong> Navigate project history without losing your spot — roll back a change that broke things.</li>
+    <li><strong>Turn on Extended Thinking</strong> for architectural questions or anything where "just try it" would waste credits.</li>
+  </ol>
+
+  <h3>Auth in one prompt</h3>
+  <p>Since May 2025, Replit Auth turned what used to be a multi-day integration into a single Agent prompt. Ask Agent to "add user accounts with email verification" and you get sign-up, login, password reset emails, database-backed sessions, and secure token handling — zero manual setup.</p>
+
+  <div class="callout tip">
+    <div class="callout-label">When Agent shines</div>
+    <p style="margin:0;">Full-stack web apps, bots (Discord/Telegram/Slack), scraping/scheduled scripts, landing pages with form capture, admin dashboards, small SaaS MVPs. See <a href="#recipes">§ build recipes</a> for ten proven prompts.</p>
+  </div>
+
+  <div class="section-nav">
+    <a class="sn-btn sn-prev" href="#pricing"><span class="sn-label" data-i18n="prev">Previous</span><span class="sn-name">Pricing & credits</span></a>
+    <a class="sn-btn sn-next" href="#agent-modes"><span class="sn-label" data-i18n="next">Next</span><span class="sn-name">Effort modes</span></a>
+  </div>
+</article>
+<article class="section-article" data-section="agent-modes">
+  <div class="breadcrumb"><a href="#" class="crumb" data-i18n="back_home">← Home</a><span class="crumb-sep">/</span><span class="crumb-cat">Agent</span></div>
+
+  <span class="section-num">§ 06</span>
+  <h2>Effort modes</h2>
+  <p>Agent has three effort modes that trade off speed, capability, and credit cost. Pick the lightest one that works for your task.</p>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Mode</th><th>Available on</th><th>Speed</th><th>Capability</th><th>Credit burn</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Economy</strong></td><td>All plans</td><td>Slower</td><td>Standard model, smaller context</td><td>Lowest</td></tr>
+      <tr><td><strong>Power</strong> (default)</td><td>Core+</td><td>Normal</td><td>Full Claude Sonnet 4.0</td><td>Medium</td></tr>
+      <tr><td><strong>Turbo</strong></td><td>Pro + Enterprise only</td><td>~2× faster</td><td>Most capable model, bigger context</td><td>Highest</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h4>Extended Thinking</h4>
+  <p>A separate toggle — available in all modes — that tells Agent to reason longer before taking action. Costs more credits but dramatically improves architectural decisions, complex refactors, and multi-file changes. Turn it on when your request involves "think about…" or "design…".</p>
+
+  <h4>High-Power Models</h4>
+  <p>Another toggle for performance-critical work: overrides the default model selection to use the most capable variant available on your plan. Helpful for long contexts or codebases Agent needs to reason across in one pass.</p>
+
+  <div class="callout">
+    <div class="callout-label">Picking a mode</div>
+    <p style="margin:0;">Economy: simple CRUD features, copy edits, small fixes. Power: default for most work. Turbo: complex builds, architectural decisions, when speed matters more than credit cost. Extended Thinking: whenever the answer isn't obvious.</p>
+  </div>
+
+  <div class="section-nav">
+    <a class="sn-btn sn-prev" href="#agent"><span class="sn-label" data-i18n="prev">Previous</span><span class="sn-name">Agent 4</span></a>
+    <a class="sn-btn sn-next" href="#repls"><span class="sn-label" data-i18n="next">Next</span><span class="sn-name">Repls</span></a>
+  </div>
+</article>
+<article class="section-article" data-section="repls">
+  <div class="breadcrumb"><a href="#" class="crumb" data-i18n="back_home">← Home</a><span class="crumb-sep">/</span><span class="crumb-cat">Workspace</span></div>
+
+  <span class="section-num">§ 07</span>
+  <h2>Repls</h2>
+  <p>A <strong>Repl</strong> is a project — source code, environment configuration, and a running instance. Every Repl has its own filesystem, process, URL, and optional deployment.</p>
+
+  <h3>Creating a Repl</h3>
+  <p>Four routes:</p>
+  <ol>
+    <li><strong>Describe to Agent</strong> — the default flow in 2026. Agent picks the language, template, and stack for you.</li>
+    <li><strong>From template</strong> — pick a known-good starting point. See <a href="#templates">§ templates</a>.</li>
+    <li><strong>Blank + language</strong> — if you just want Python, Node, Go, etc., pick the language and get a minimal starter.</li>
+    <li><strong>Import from GitHub</strong> — paste a repo URL, Replit clones it and configures Nix.</li>
+  </ol>
+
+  <h3>Privacy</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Tier</th><th>Default</th><th>Options</th></tr></thead>
+    <tbody>
+      <tr><td>Starter</td><td>Public</td><td>Anyone can view the code and fork it</td></tr>
+      <tr><td>Core+</td><td>Private</td><td>Invite specific collaborators or workspace members</td></tr>
+      <tr><td>Pro</td><td>Private</td><td>RBAC, domain-restricted sharing</td></tr>
+      <tr><td>Enterprise</td><td>Private</td><td>SSO, code export restrictions, audit logs</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Forking</h3>
+  <p>Any public Repl (and any private one shared with you) can be forked — you get a complete, editable copy with the same files, environment, and secrets-placeholder names. This is how most templates get used: click Fork, rename, start building.</p>
+
+  <h3>Checkpoint previews &amp; time travel</h3>
+  <p>Every Agent run creates a checkpoint. You can preview previous states without switching branches, or jump back to undo a change. Useful when Agent takes a wrong turn and you want the previous working version back.</p>
+
+  <h3>Organizing</h3>
+  <p>Repls live inside <strong>workspaces</strong>. Core gets unlimited workspaces; Pro adds shared workspaces with pooled credits across up to 15 builders. Every Repl can be tagged and filtered in your dashboard.</p>
+
+  <div class="section-nav">
+    <a class="sn-btn sn-prev" href="#agent-modes"><span class="sn-label" data-i18n="prev">Previous</span><span class="sn-name">Effort modes</span></a>
+    <a class="sn-btn sn-next" href="#templates"><span class="sn-label" data-i18n="next">Next</span><span class="sn-name">Templates</span></a>
+  </div>
+</article>
+<article class="section-article" data-section="templates">
+  <div class="breadcrumb"><a href="#" class="crumb" data-i18n="back_home">← Home</a><span class="crumb-sep">/</span><span class="crumb-cat">Workspace</span></div>
+
+  <span class="section-num">§ 08</span>
+  <h2>Templates</h2>
+  <p>A template is a pre-configured Repl you fork to start fast. Official templates are maintained by Replit; community templates are published by users.</p>
+
+  <h3>Popular official templates</h3>
+  <ul>
+    <li><strong>Node.js + Express</strong> — REST API starter with proper structure</li>
+    <li><strong>Next.js</strong> — React framework with SSR ready to deploy</li>
+    <li><strong>Flask + Postgres</strong> — Python web app with database wired up</li>
+    <li><strong>Discord.py bot</strong> — pre-configured with examples and env vars</li>
+    <li><strong>Static site</strong> — HTML/CSS/JS, Vite, or a basic landing page</li>
+    <li><strong>FastAPI</strong> — modern Python API with auto-generated docs</li>
+    <li><strong>Streamlit / Gradio</strong> — instant data apps and ML demos</li>
+    <li><strong>Telegram bot</strong> — python-telegram-bot with polling setup</li>
+  </ul>
+
+  <h3>Finding templates</h3>
+  <p>On <a href="https://replit.com/templates" target="_blank">replit.com/templates</a> you can filter by language, framework, popularity, and whether it includes Agent-ready prompts. Each template page shows a live preview, file structure, and uses count.</p>
+
+  <h3>Publishing your own</h3>
+  <p>Any Repl you've built can be flagged as a template. Add a good README, set usable placeholder secrets, write a clear description — then "Publish as template" from the Repl menu. Community templates have their own analytics page showing fork counts.</p>
+
+  <div class="callout tip">
+    <div class="callout-label">Template vs Agent</div>
+    <p style="margin:0;">If you know what stack you want, templates are faster than describing it. If you don't, Agent picks for you. Both valid — many people let Agent pick the template and iterate from there.</p>
+  </div>
+
+  <div class="section-nav">
+    <a class="sn-btn sn-prev" href="#repls"><span class="sn-label" data-i18n="prev">Previous</span><span class="sn-name">Repls</span></a>
+    <a class="sn-btn sn-next" href="#shell-packages"><span class="sn-label" data-i18n="next">Next</span><span class="sn-name">Shell & packages</span></a>
+  </div>
+</article>
+<article class="section-article" data-section="shell-packages">
+  <div class="breadcrumb"><a href="#" class="crumb" data-i18n="back_home">← Home</a><span class="crumb-sep">/</span><span class="crumb-cat">Workspace</span></div>
+
+  <span class="section-num">§ 09</span>
+  <h2>Shell &amp; packages</h2>
+  <p>Every Repl has a real Linux shell (bash, usually). You have full access to the filesystem of your container, can install most packages, and run any command. Open it with <code>Ctrl+`</code> or from the tools launcher.</p>
+
+  <h3>Installing packages</h3>
+  <p>Every major language's package manager works normally:</p>
+  <div class="code-wrap"><span class="code-label">shell</span><pre><code><span class="cmt"># Python</span>
+pip install requests pandas
+
+<span class="cmt"># Node</span>
+npm install express
+npm install -g typescript
+
+<span class="cmt"># Ruby</span>
+gem install sinatra
+
+<span class="cmt"># Go</span>
+go get github.com/gin-gonic/gin
+
+<span class="cmt"># Rust (via cargo)</span>
+cargo add tokio</code></pre></div>
+  <p>Agent handles this automatically when you ask it to add a feature — it modifies dependency files and runs the install.</p>
+
+  <h3>The Nix environment</h3>
+  <p>Under the hood every Repl uses <a href="https://nixos.org" target="_blank">Nix</a> for reproducible environments. The file <code>replit.nix</code> (sometimes <code>flake.nix</code>) declares system-level packages — <code>ffmpeg</code>, <code>imagemagick</code>, <code>postgresql</code>, <code>tesseract</code>, and anything else that isn't a language-level library.</p>
+
+  <div class="code-wrap"><span class="code-label">replit.nix</span><pre><code>{ pkgs }: {
+  deps = [
+    pkgs.python3
+    pkgs.ffmpeg
+    pkgs.imagemagick
+    pkgs.poppler_utils   <span class="cmt"># pdftotext, pdftoppm</span>
+    pkgs.tesseract       <span class="cmt"># OCR</span>
+  ];
+}</code></pre></div>
+  <p>Edit <code>replit.nix</code>, save, and the environment rebuilds. Most users never open this file — Agent does it when needed.</p>
+
+  <h3>Files on disk</h3>
+  <p>The workspace has a persistent filesystem per Repl. For data your app writes at runtime (uploads, caches, logs), use the standard filesystem. For anything that needs to survive deployment restarts or be shared between instances, use <a href="#object-storage">Object Storage</a> or a database.</p>
+
+  <div class="section-nav">
+    <a class="sn-btn sn-prev" href="#templates"><span class="sn-label" data-i18n="prev">Previous</span><span class="sn-name">Templates</span></a>
+    <a class="sn-btn sn-next" href="#secrets"><span class="sn-label" data-i18n="next">Next</span><span class="sn-name">Secrets</span></a>
+  </div>
+</article>
+<article class="section-article" data-section="secrets">
+  <div class="breadcrumb"><a href="#" class="crumb" data-i18n="back_home">← Home</a><span class="crumb-sep">/</span><span class="crumb-cat">Data</span></div>
+
+  <span class="section-num">§ 10</span>
+  <h2>Secrets</h2>
+  <p>Replit Secrets is an environment-variable manager with safety rails. You put API keys, DB passwords, and tokens here instead of hardcoding them in your files — they're encrypted at rest and injected as <code>process.env.X</code> / <code>os.environ["X"]</code> at runtime.</p>
+
+  <h3>Adding a secret</h3>
+  <p>Tools launcher → Secrets → New secret. Name (e.g., <code>OPENAI_API_KEY</code>) and value. Click Save. It's immediately available to your code.</p>
+
+  <div class="code-wrap"><span class="code-label">python</span><pre><code><span class="kw">import</span> os
+key = os.environ[<span class="str">"OPENAI_API_KEY"</span>]</code></pre></div>
+
+  <div class="code-wrap"><span class="code-label">node</span><pre><code><span class="kw">const</span> key = process.env.OPENAI_API_KEY;</code></pre></div>
+
+  <h3>Deployment sync (December 2025)</h3>
+  <p>Secrets in your workspace now sync automatically to deployments — when you deploy, the same keys are available in production without re-entering them. You can also set deployment-only secrets that never exist in the workspace (useful for live API keys vs dev keys).</p>
+
+  <h3>Agent and Secrets</h3>
+  <p>When Agent integrates a service that needs credentials (Stripe, OpenAI, Notion, etc.), it prompts you for the keys and writes them to Secrets directly. You never paste them into code.</p>
+
+  <div class="callout warn">
+    <div class="callout-label">Don't commit .env</div>
+    <p style="margin:0;">If you're importing from GitHub or writing a <code>.env</code> file manually, add it to <code>.gitignore</code>. Secrets should live in the Secrets tool, not in tracked files. Replit's security scanner will warn you if it detects exposed credentials.</p>
+  </div>
+
+  <div class="section-nav">
+    <a class="sn-btn sn-prev" href="#shell-packages"><span class="sn-label" data-i18n="prev">Previous</span><span class="sn-name">Shell & packages</span></a>
+    <a class="sn-btn sn-next" href="#replit-db"><span class="sn-label" data-i18n="next">Next</span><span class="sn-name">Replit DB</span></a>
+  </div>
+</article>
+<article class="section-article" data-section="replit-db">
+  <div class="breadcrumb"><a href="#" class="crumb" data-i18n="back_home">← Home</a><span class="crumb-sep">/</span><span class="crumb-cat">Data</span></div>
+
+  <span class="section-num">§ 11</span>
+  <h2>Replit DB</h2>
+  <p>A simple key-value store built into every Repl. Zero config, zero schema, zero SQL. Great for session storage, small app state, counters, caches, and anything else where "just save this string" is the whole requirement.</p>
+
+  <h3>Python</h3>
+  <div class="code-wrap"><span class="code-label">python</span><pre><code><span class="kw">from</span> replit <span class="kw">import</span> db
+
+<span class="cmt"># set</span>
+db[<span class="str">"user:42"</span>] = {<span class="str">"name"</span>: <span class="str">"Jane"</span>, <span class="str">"plan"</span>: <span class="str">"pro"</span>}
+
+<span class="cmt"># get</span>
+user = db[<span class="str">"user:42"</span>]
+<span class="kw">print</span>(user[<span class="str">"name"</span>])
+
+<span class="cmt"># delete</span>
+<span class="kw">del</span> db[<span class="str">"user:42"</span>]
+
+<span class="cmt"># iterate</span>
+<span class="kw">for</span> key <span class="kw">in</span> db.prefix(<span class="str">"user:"</span>):
+    <span class="kw">print</span>(key, db[key])</code></pre></div>
+
+  <h3>JavaScript / Node</h3>
+  <div class="code-wrap"><span class="code-label">javascript</span><pre><code><span class="kw">import</span> Database <span class="kw">from</span> <span class="str">"@replit/database"</span>;
+<span class="kw">const</span> db = <span class="kw">new</span> Database();
+
+<span class="kw">await</span> db.set(<span class="str">"user:42"</span>, { name: <span class="str">"Jane"</span>, plan: <span class="str">"pro"</span> });
+<span class="kw">const</span> user = <span class="kw">await</span> db.get(<span class="str">"user:42"</span>);
+<span class="kw">await</span> db.delete(<span class="str">"user:42"</span>);
+
+<span class="kw">const</span> keys = <span class="kw">await</span> db.list(<span class="str">"user:"</span>);</code></pre></div>
+
+  <h3>When to use it</h3>
+  <ul>
+    <li>Prototypes and MVPs where Postgres is overkill</li>
+    <li>User preferences / settings</li>
+    <li>Rate-limit counters / lightweight caches</li>
+    <li>Session storage for small-to-medium apps</li>
+    <li>Feature flags, toggle state</li>
+  </ul>
+
+  <h3>When NOT to use it</h3>
+  <ul>
+    <li>Relational data with joins — use <a href="#postgres">PostgreSQL</a></li>
+    <li>Anything over a few MB per value</li>
+    <li>Analytics or anything needing aggregation queries</li>
+    <li>High-throughput writes (it's not tuned for that)</li>
+  </ul>
+
+  <div class="section-nav">
+    <a class="sn-btn sn-prev" href="#secrets"><span class="sn-label" data-i18n="prev">Previous</span><span class="sn-name">Secrets</span></a>
+    <a class="sn-btn sn-next" href="#postgres"><span class="sn-label" data-i18n="next">Next</span><span class="sn-name">PostgreSQL</span></a>
+  </div>
+</article>
+<article class="section-article" data-section="postgres">
+  <div class="breadcrumb"><a href="#" class="crumb" data-i18n="back_home">← Home</a><span class="crumb-sep">/</span><span class="crumb-cat">Data</span></div>
+
+  <span class="section-num">§ 12</span>
+  <h2>PostgreSQL</h2>
+  <p>Real relational database, one click to provision. Replit runs Postgres for you — no Docker, no connection strings to construct, no firewall rules. The <code>DATABASE_URL</code> env var is populated automatically.</p>
+
+  <h3>Creating one</h3>
+  <p>Tools launcher → Database → Create database → pick Postgres. Provisioning takes ~10 seconds. The connection details land in your Secrets as <code>DATABASE_URL</code>, <code>PGHOST</code>, <code>PGUSER</code>, <code>PGPASSWORD</code>, <code>PGDATABASE</code>.</p>
+
+  <h3>Python (psycopg or SQLAlchemy)</h3>
+  <div class="code-wrap"><span class="code-label">python</span><pre><code><span class="kw">import</span> os
+<span class="kw">import</span> psycopg
+
+conn = psycopg.connect(os.environ[<span class="str">"DATABASE_URL"</span>])
+<span class="kw">with</span> conn.cursor() <span class="kw">as</span> cur:
+    cur.execute(<span class="str">"SELECT name FROM users WHERE id = %s"</span>, (<span class="num-t">42</span>,))
+    row = cur.fetchone()
+    <span class="kw">print</span>(row)</code></pre></div>
+
+  <h3>Node (pg)</h3>
+  <div class="code-wrap"><span class="code-label">javascript</span><pre><code><span class="kw">import</span> pg <span class="kw">from</span> <span class="str">"pg"</span>;
+<span class="kw">const</span> client = <span class="kw">new</span> pg.Client({ connectionString: process.env.DATABASE_URL });
+<span class="kw">await</span> client.connect();
+<span class="kw">const</span> res = <span class="kw">await</span> client.query(<span class="str">"SELECT name FROM users WHERE id = $1"</span>, [<span class="num-t">42</span>]);
+console.log(res.rows);</code></pre></div>
+
+  <h3>Running SQL interactively</h3>
+  <p>The Database tool has a built-in query browser — write SQL, hit run, see results. Useful for seeding, debugging, and one-off queries without opening psql.</p>
+
+  <h3>Migrations</h3>
+  <p>Replit doesn't enforce a migration framework — use whatever your stack prefers: Alembic, Drizzle, Prisma, Knex, Flyway. Migration files live in your Repl like any other code and run on deploy.</p>
+
+  <div class="callout tip">
+    <div class="callout-label">Pattern</div>
+    <p style="margin:0;">Small / fast / flexible data → <strong>Replit DB</strong>. Relational, query-heavy, or production-critical data → <strong>Postgres</strong>. Files / images / uploads → <strong>Object Storage</strong>. Often you'll use two together.</p>
+  </div>
+
+  <div class="section-nav">
+    <a class="sn-btn sn-prev" href="#replit-db"><span class="sn-label" data-i18n="prev">Previous</span><span class="sn-name">Replit DB</span></a>
+    <a class="sn-btn sn-next" href="#object-storage"><span class="sn-label" data-i18n="next">Next</span><span class="sn-name">Object storage</span></a>
+  </div>
+</article>
+<article class="section-article" data-section="object-storage">
+  <div class="breadcrumb"><a href="#" class="crumb" data-i18n="back_home">← Home</a><span class="crumb-sep">/</span><span class="crumb-cat">Data</span></div>
+
+  <span class="section-num">§ 13</span>
+  <h2>Object storage</h2>
+  <p>Blob storage for files your app needs to read or write at runtime — user avatars, uploaded PDFs, generated images, CSV exports, anything that isn't structured data. Built on a standard object-storage backend, so it's cheap and scales basically forever.</p>
+
+  <h3>When to use it</h3>
+  <ul>
+    <li>User file uploads (avatars, attachments, resumes)</li>
+    <li>Generated images (thumbnails, OG cards, exports)</li>
+    <li>Static assets that change at runtime (caches, reports)</li>
+    <li>Backups of your Replit DB or Postgres to another location</li>
+  </ul>
+
+  <h3>Python example</h3>
+  <div class="code-wrap"><span class="code-label">python</span><pre><code><span class="kw">from</span> replit.object_storage <span class="kw">import</span> Client
+
+client = Client()
+
+<span class="cmt"># upload</span>
+client.upload_from_filename(<span class="str">"uploads/photo.jpg"</span>, <span class="str">"avatars/user-42.jpg"</span>)
+
+<span class="cmt"># download</span>
+client.download_to_filename(<span class="str">"avatars/user-42.jpg"</span>, <span class="str">"/tmp/photo.jpg"</span>)
+
+<span class="cmt"># list</span>
+<span class="kw">for</span> obj <span class="kw">in</span> client.list(prefix=<span class="str">"avatars/"</span>):
+    <span class="kw">print</span>(obj.name, obj.size)
+
+<span class="cmt"># delete</span>
+client.delete(<span class="str">"avatars/user-42.jpg"</span>)</code></pre></div>
+
+  <h3>Node example</h3>
+  <div class="code-wrap"><span class="code-label">javascript</span><pre><code><span class="kw">import</span> { Client } <span class="kw">from</span> <span class="str">"@replit/object-storage"</span>;
+<span class="kw">const</span> client = <span class="kw">new</span> Client();
+
+<span class="kw">await</span> client.uploadFromFilename(<span class="str">"uploads/photo.jpg"</span>, <span class="str">"avatars/user-42.jpg"</span>);
+<span class="kw">const</span> { ok, value } = <span class="kw">await</span> client.downloadAsBytes(<span class="str">"avatars/user-42.jpg"</span>);</code></pre></div>
+
+  <p>Pair it with a signed-URL helper if you want users to upload or download directly from their browser without proxying through your app.</p>
+
+  <div class="section-nav">
+    <a class="sn-btn sn-prev" href="#postgres"><span class="sn-label" data-i18n="prev">Previous</span><span class="sn-name">PostgreSQL</span></a>
+    <a class="sn-btn sn-next" href="#deploy-overview"><span class="sn-label" data-i18n="next">Next</span><span class="sn-name">Deployment overview</span></a>
+  </div>
+</article>
+<article class="section-article" data-section="deploy-overview">
+  <div class="breadcrumb"><a href="#" class="crumb" data-i18n="back_home">← Home</a><span class="crumb-sep">/</span><span class="crumb-cat">Deploy</span></div>
+
+  <span class="section-num">§ 14</span>
+  <h2>Deployment overview</h2>
+  <p>Four deployment types, all powered by Google Cloud Platform. They differ in how they scale, what they cost, and what they're good for. Click Deploy → pick type → done.</p>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Type</th><th>Best for</th><th>Always on?</th><th>Scales to zero?</th><th>Starts at</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Static</strong></td><td>Portfolios, blogs, SPAs, marketing pages</td><td>—</td><td>—</td><td>Free</td></tr>
+      <tr><td><strong>Autoscale</strong></td><td>Web apps with variable traffic</td><td>When traffic arrives</td><td>Yes</td><td>~$1/mo</td></tr>
+      <tr><td><strong>Reserved VM</strong></td><td>Bots, long-running services, APIs that need to stay warm</td><td>Yes, always</td><td>No</td><td>$10/mo</td></tr>
+      <tr><td><strong>Scheduled</strong></td><td>Cron jobs, daily scrapers, weekly reports</td><td>Only at scheduled times</td><td>Yes</td><td>$0.10/mo + seconds</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Decision tree</h3>
+  <ul>
+    <li><strong>Pure HTML/CSS/JS or an SPA bundle?</strong> → Static.</li>
+    <li><strong>A web app with unpredictable traffic you can tolerate cold-starting?</strong> → Autoscale.</li>
+    <li><strong>A Discord/Telegram bot or API that must respond instantly 24/7?</strong> → Reserved VM.</li>
+    <li><strong>Runs once a day/week/hour and then stops?</strong> → Scheduled.</li>
+  </ul>
+
+  <h3>How to deploy</h3>
+  <ol>
+    <li>Click <strong>Deploy</strong> (top-right in the workspace)</li>
+    <li>Pick the type — Replit suggests one based on your Repl, but you can override</li>
+    <li>Set the build command (if any) and the run command</li>
+    <li>Configure secrets (they sync from the workspace by default)</li>
+    <li>Choose a subdomain (<code>&lt;name&gt;.replit.app</code>) or attach a custom domain</li>
+    <li>Click Deploy, wait 30–90 seconds, share the URL</li>
+  </ol>
+
+  <h3>Custom domains</h3>
+  <p>All deployment types support custom domains on paid plans. Add your domain, Replit gives you DNS records to set, and SSL is automatic. Since July 2025 you can also buy domains directly inside the workspace — one-click registration, no external registrar.</p>
+
+  <div class="callout">
+    <div class="callout-label">Switching later</div>
+    <p style="margin:0;">You can change deployment type after launch — redeploy the same Repl as a different type. Useful when traffic patterns change (e.g., moving from Autoscale to Reserved VM once your side project takes off).</p>
+  </div>
+
+  <div class="section-nav">
+    <a class="sn-btn sn-prev" href="#object-storage"><span class="sn-label" data-i18n="prev">Previous</span><span class="sn-name">Object storage</span></a>
+    <a class="sn-btn sn-next" href="#autoscale"><span class="sn-label" data-i18n="next">Next</span><span class="sn-name">Autoscale</span></a>
+  </div>
+</article>
+<article class="section-article" data-section="autoscale">
+  <div class="breadcrumb"><a href="#" class="crumb" data-i18n="back_home">← Home</a><span class="crumb-sep">/</span><span class="crumb-cat">Deploy</span></div>
+
+  <span class="section-num">§ 15</span>
+  <h2>Autoscale</h2>
+  <p>Web apps that scale with demand. When traffic spikes, Replit adds compute; when traffic stops, it scales to zero and you pay nothing. Perfect when you don't know how popular something will get.</p>
+
+  <h3>How pricing works</h3>
+  <p><strong>$0.000061 per second</strong> of active compute, plus a small baseline for deployment slots. No minimum — if your app gets no traffic, you pay $0 for that hour. Big bursts of traffic cost proportionally more; idle costs basically nothing.</p>
+
+  <h3>Famous load test</h3>
+  <p>Replit blasted one of Amjad's blog posts with <strong>2.5 million requests</strong> to test Autoscale. Total cost: <strong>$0.94</strong>. Scaled up to handle the flood, scaled back down immediately afterward.</p>
+
+  <h3>When to use it</h3>
+  <ul>
+    <li>Side projects that <em>might</em> go viral</li>
+    <li>Launch landing pages with unknown traffic</li>
+    <li>Weekend SaaS experiments</li>
+    <li>Hackathon deliverables</li>
+    <li>Public demos of AI apps</li>
+    <li>APIs where 95% of requests arrive in 5% of the day</li>
+  </ul>
+
+  <h3>The cold-start tradeoff</h3>
+  <p>When the app has been idle and a request arrives, the first request pays a cold-start penalty — typically 1–3 seconds while the container spins up. For most web apps this is fine; for high-frequency APIs or bots, use <a href="#reserved-vm">Reserved VM</a> instead.</p>
+
+  <h3>Setup</h3>
+  <p>Deploy tab → Autoscale → set build command (e.g., <code>npm run build</code>) and run command (e.g., <code>node server.js</code>) → pick a subdomain → deploy. Replit handles SSL, HTTPS, load balancing, and scaling automatically.</p>
+
+  <div class="section-nav">
+    <a class="sn-btn sn-prev" href="#deploy-overview"><span class="sn-label" data-i18n="prev">Previous</span><span class="sn-name">Deployment overview</span></a>
+    <a class="sn-btn sn-next" href="#static"><span class="sn-label" data-i18n="next">Next</span><span class="sn-name">Static</span></a>
+  </div>
+</article>
+<article class="section-article" data-section="static">
+  <div class="breadcrumb"><a href="#" class="crumb" data-i18n="back_home">← Home</a><span class="crumb-sep">/</span><span class="crumb-cat">Deploy</span></div>
+
+  <span class="section-num">§ 16</span>
+  <h2>Static deployments</h2>
+  <p>The cheapest possible way to host a site: upload files, Replit serves them. No server, no compute, no scaling worries. Free with every paid plan; Starter gets one static deployment free too.</p>
+
+  <h3>What counts as static</h3>
+  <ul>
+    <li>HTML / CSS / JS you wrote by hand</li>
+    <li>Output of a build step: <code>npm run build</code>, <code>vite build</code>, <code>hugo</code>, <code>jekyll build</code>, etc.</li>
+    <li>React / Vue / Svelte SPAs after bundling</li>
+    <li>Astro, Next.js (static export), SvelteKit (static adapter)</li>
+    <li>Markdown + static site generators</li>
+  </ul>
+
+  <h3>Not static</h3>
+  <ul>
+    <li>Anything that runs code per request — use <a href="#autoscale">Autoscale</a></li>
+    <li>Apps with a backend API — split the frontend to Static, backend to Autoscale</li>
+  </ul>
+
+  <h3>Deploying</h3>
+  <p>Deploy tab → Static → set build command (if any) and the output folder (<code>dist/</code>, <code>build/</code>, <code>public/</code>, <code>_site/</code>) → deploy. The files are served from a global CDN, so latency is low anywhere in the world.</p>
+
+  <div class="code-wrap"><span class="code-label">common build commands</span><pre><code><span class="cmt"># Vite / React / Vue</span>
+npm run build        → <span class="str">dist/</span>
+
+<span class="cmt"># Next.js (static export)</span>
+next build &amp;&amp; next export  → <span class="str">out/</span>
+
+<span class="cmt"># Astro</span>
+npm run build        → <span class="str">dist/</span>
+
+<span class="cmt"># Hugo</span>
+hugo                 → <span class="str">public/</span>
+
+<span class="cmt"># Jekyll</span>
+jekyll build         → <span class="str">_site/</span></code></pre></div>
+
+  <p>Outbound bandwidth above your plan's allowance (100 GiB on Core) is billed as overage.</p>
+
+  <div class="section-nav">
+    <a class="sn-btn sn-prev" href="#autoscale"><span class="sn-label" data-i18n="prev">Previous</span><span class="sn-name">Autoscale</span></a>
+    <a class="sn-btn sn-next" href="#reserved-vm"><span class="sn-label" data-i18n="next">Next</span><span class="sn-name">Reserved VM</span></a>
+  </div>
+</article>
+<article class="section-article" data-section="reserved-vm">
+  <div class="breadcrumb"><a href="#" class="crumb" data-i18n="back_home">← Home</a><span class="crumb-sep">/</span><span class="crumb-cat">Deploy</span></div>
+
+  <span class="section-num">§ 17</span>
+  <h2>Reserved VM</h2>
+  <p>A dedicated virtual machine that runs 24/7. No scale-to-zero, no cold starts, predictable monthly cost. Ideal for anything that must always be up and instantly responsive.</p>
+
+  <h3>When to use</h3>
+  <ul>
+    <li><strong>Discord / Telegram / Slack bots</strong> — they must stay connected to receive events</li>
+    <li><strong>APIs that need instant response</strong> — no cold-start budget</li>
+    <li><strong>Background workers / queue consumers</strong> — continuously process jobs</li>
+    <li><strong>Long-running WebSocket servers</strong> — game servers, chat, live-data</li>
+    <li><strong>Scheduled processes</strong> where you need in-process scheduling (vs <a href="#scheduled">Scheduled</a> external cron)</li>
+  </ul>
+
+  <h3>Pricing</h3>
+  <p>Flat monthly starting around $10 for small (shared CPU, 512MB RAM), scaling up to larger dedicated machines. You pay the same regardless of traffic — the price is for the machine being reserved for you.</p>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Tier</th><th>CPU</th><th>RAM</th><th>Rough price</th></tr></thead>
+    <tbody>
+      <tr><td>Tiny</td><td>shared</td><td>512 MB</td><td>~$10/mo</td></tr>
+      <tr><td>Small</td><td>1 vCPU</td><td>2 GB</td><td>~$20/mo</td></tr>
+      <tr><td>Medium</td><td>2 vCPU</td><td>4 GB</td><td>~$40/mo</td></tr>
+      <tr><td>Large</td><td>4 vCPU</td><td>8 GB</td><td>~$80/mo</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Web server vs background worker</h3>
+  <p>Reserved VM has two modes during setup:</p>
+  <ul>
+    <li><strong>Web server</strong> — your app listens on a port; Replit exposes it and terminates SSL</li>
+    <li><strong>Background worker</strong> — your app doesn't need a port (bot, queue consumer, scraper loop)</li>
+  </ul>
+
+  <p>Custom domains, monitoring dashboards, and log streaming are all included.</p>
+
+  <div class="callout tip">
+    <div class="callout-label">Bots belong here</div>
+    <p style="margin:0;">Discord/Telegram bots on Autoscale work briefly, then disconnect when the container sleeps. Reserved VM is the right answer for any bot — the flat cost is worth the reliability.</p>
+  </div>
+
+  <div class="section-nav">
+    <a class="sn-btn sn-prev" href="#static"><span class="sn-label" data-i18n="prev">Previous</span><span class="sn-name">Static</span></a>
+    <a class="sn-btn sn-next" href="#scheduled"><span class="sn-label" data-i18n="next">Next</span><span class="sn-name">Scheduled</span></a>
+  </div>
+</article>
+<article class="section-article" data-section="scheduled">
+  <div class="breadcrumb"><a href="#" class="crumb" data-i18n="back_home">← Home</a><span class="crumb-sep">/</span><span class="crumb-cat">Deploy</span></div>
+
+  <span class="section-num">§ 18</span>
+  <h2>Scheduled deployments</h2>
+  <p>Cron jobs, the Replit way. Your script runs on a schedule you define; the rest of the time, nothing runs and nothing costs. Perfect for daily, hourly, or weekly tasks.</p>
+
+  <h3>Pricing</h3>
+  <p><strong>$0.10/month</strong> scheduler fee + <strong>$0.000061/second</strong> of actual run time. So a 30-second job that runs every hour for a month costs about $0.10 + (30 × 24 × 30 × $0.000061) = about $1.42/month. Cheap.</p>
+
+  <h3>Schedule syntax</h3>
+  <p>Both plain-English ("every weekday at 9am") and standard cron expressions work. Replit's UI translates between them.</p>
+
+  <div class="code-wrap"><span class="code-label">cron examples</span><pre><code><span class="cmt"># every hour</span>
+0 * * * *
+
+<span class="cmt"># every day at 9 AM UTC</span>
+0 9 * * *
+
+<span class="cmt"># every Monday at 8 AM</span>
+0 8 * * 1
+
+<span class="cmt"># every 15 minutes</span>
+*/15 * * * *</code></pre></div>
+
+  <h3>Good fits</h3>
+  <ul>
+    <li>Daily price scrapers</li>
+    <li>Weekly digest emails to subscribers</li>
+    <li>Hourly webhook health checks</li>
+    <li>Nightly database backups to Object Storage</li>
+    <li>Periodic cache refreshes</li>
+    <li>Regular reports posted to Slack/Discord</li>
+  </ul>
+
+  <h3>Setup</h3>
+  <p>Deploy tab → Scheduled → set the run command (e.g., <code>python scrape.py</code>) → pick a schedule → deploy. Execution logs and status are visible in the deployments dashboard.</p>
+
+  <div class="callout">
+    <div class="callout-label">Not for long-running loops</div>
+    <p style="margin:0;">Scheduled jobs should finish and exit. If your script needs to run continuously (like a bot or queue worker), use <a href="#reserved-vm">Reserved VM</a> instead.</p>
+  </div>
+
+  <div class="section-nav">
+    <a class="sn-btn sn-prev" href="#reserved-vm"><span class="sn-label" data-i18n="prev">Previous</span><span class="sn-name">Reserved VM</span></a>
+    <a class="sn-btn sn-next" href="#recipes"><span class="sn-label" data-i18n="next">Next</span><span class="sn-name">Build recipes</span></a>
+  </div>
+</article>
+<article class="section-article" data-section="recipes">
+  <div class="breadcrumb"><a href="#" class="crumb" data-i18n="back_home">← Home</a><span class="crumb-sep">/</span><span class="crumb-cat">Build</span></div>
+
+  <span class="section-num">§ 19 · build recipes</span>
+  <h2>10 Agent prompts that build something real</h2>
+  <p>Each recipe below is a prompt you can paste into Agent chat. They're structured the way that works best: describe the <em>outcome</em> first, name the services to use, then iterate. Pair each with the recommended deployment type for its use case.</p>
+
+  <div class="callout tip">
+    <div class="callout-label">How to use these</div>
+    <p style="margin:0;">Open a new Repl → open Agent chat → paste the prompt → let Agent work. After it finishes, iterate: "Add X", "Change Y", "Make it mobile-responsive." Every prompt below has been written to produce a working, deployable result.</p>
+  </div>
+
+  <div class="idea-grid">
+
+    <div class="idea">
+      <div class="idea-header">
+        <span class="idea-badge">FULL-STACK · Autoscale</span>
+        <span class="idea-title">SaaS starter with Stripe billing</span>
+      </div>
+      <p class="idea-desc">Next.js + Postgres + Replit Auth + Stripe Checkout. Landing, login, dashboard, billing page — enough to charge customers from day one.</p>
+      <div class="code-wrap"><span class="code-label">Agent prompt</span><pre><code>Build a SaaS starter app with:
+- Next.js 14 with app router
+- Replit Auth for login and signup
+- Postgres for users and subscriptions
+- Stripe Checkout for a single Pro tier at $19/month
+- Landing page, login, dashboard, billing page
+- Webhooks from Stripe update subscription status in Postgres
+- Dashboard shows subscription status and a "Manage billing" button
+Use Turbo mode. Deploy as Autoscale. Ask me for the Stripe API key when ready.</code></pre></div>
+    </div>
+
+    <div class="idea">
+      <div class="idea-header">
+        <span class="idea-badge">BOT · Reserved VM</span>
+        <span class="idea-title">Discord bot with slash commands</span>
+      </div>
+      <p class="idea-desc">Python + discord.py. Slash commands, per-guild settings in Replit DB, works across reboots.</p>
+      <div class="code-wrap"><span class="code-label">Agent prompt</span><pre><code>Build a Discord bot in Python with discord.py that:
+- Registers slash commands: /ping, /weather &lt;city&gt;, /remind &lt;when&gt; &lt;text&gt;
+- Stores reminders per-user in Replit DB with timestamps
+- Sends a DM when a reminder fires
+- Uses the Open-Meteo API for weather (no key needed)
+- Logs commands to the console
+Use the discord.py library. Deploy as Reserved VM, Background Worker mode.
+Ask me for the bot token when you're ready.</code></pre></div>
+    </div>
+
+    <div class="idea">
+      <div class="idea-header">
+        <span class="idea-badge">BOT · Reserved VM</span>
+        <span class="idea-title">Telegram bot that answers with AI</span>
+      </div>
+      <p class="idea-desc">python-telegram-bot + OpenAI integration. Group and DM support, per-chat conversation memory.</p>
+      <div class="code-wrap"><span class="code-label">Agent prompt</span><pre><code>Build a Telegram bot in Python that:
+- Replies to messages with an AI-generated response using OpenAI gpt-4o-mini
+- Keeps the last 10 messages per chat in memory for context
+- Works in DMs and in groups when mentioned by @username
+- Has a /reset command to clear conversation memory
+- Uses python-telegram-bot v21+
+Deploy as Reserved VM Background Worker.
+Ask me for the Telegram bot token and OpenAI API key.</code></pre></div>
+    </div>
+
+    <div class="idea">
+      <div class="idea-header">
+        <span class="idea-badge">WEBHOOK · Autoscale</span>
+        <span class="idea-title">Webhook receiver that logs to Postgres</span>
+      </div>
+      <p class="idea-desc">FastAPI endpoint for any third-party webhook. Validates signature, stores payload, exposes a dashboard to inspect events.</p>
+      <div class="code-wrap"><span class="code-label">Agent prompt</span><pre><code>Build a webhook receiver in FastAPI that:
+- POST /webhook/stripe receives Stripe webhooks, verifies the signature, stores them in Postgres
+- POST /webhook/github does the same for GitHub webhooks
+- GET / renders an HTML dashboard showing the last 100 events with filtering by source
+- Schema: id, source, event_type, payload jsonb, received_at
+Deploy as Autoscale. Ask me for the Stripe webhook secret and GitHub webhook secret.</code></pre></div>
+    </div>
+
+    <div class="idea">
+      <div class="idea-header">
+        <span class="idea-badge">SCRAPER · Scheduled</span>
+        <span class="idea-title">Daily news digest to Slack</span>
+      </div>
+      <p class="idea-desc">Runs every weekday morning, pulls top stories from a source, summarizes with AI, posts to Slack.</p>
+      <div class="code-wrap"><span class="code-label">Agent prompt</span><pre><code>Build a Python script that:
+- Fetches the Hacker News top 10 stories via the official API
+- For each story, fetches the page and generates a 2-sentence summary using OpenAI gpt-4o-mini
+- Posts a formatted message to a Slack channel via incoming webhook
+- Prints a success message to stdout
+Make it idempotent (skip stories posted in the previous run, tracked in Replit DB).
+Deploy as Scheduled, every weekday at 08:00 UTC.
+Ask me for the Slack webhook URL and OpenAI API key.</code></pre></div>
+    </div>
+
+    <div class="idea">
+      <div class="idea-header">
+        <span class="idea-badge">LANDING · Static</span>
+        <span class="idea-title">Product landing page with email capture</span>
+      </div>
+      <p class="idea-desc">Astro + Tailwind. Hero, features, pricing, FAQ, form that posts to a serverless handler writing to Postgres.</p>
+      <div class="code-wrap"><span class="code-label">Agent prompt</span><pre><code>Build a product landing page for an imaginary SaaS called "CalmLoops"
+(a meditation app for developers). Use Astro with Tailwind. Include:
+- Hero with tagline and email signup form
+- 3-column features section with icons
+- Pricing tiers (Free, Pro $9, Team $29)
+- FAQ accordion (6 items)
+- Dark/light toggle that persists
+- Form submits to a tiny Node API that writes to Postgres
+Make the design modern and a little playful. Deploy frontend as Static,
+API as Autoscale.</code></pre></div>
+    </div>
+
+    <div class="idea">
+      <div class="idea-header">
+        <span class="idea-badge">INTERNAL TOOL · Autoscale</span>
+        <span class="idea-title">Admin dashboard with Replit Auth</span>
+      </div>
+      <p class="idea-desc">Role-restricted dashboard. List, filter, edit rows from a Postgres table. Great starting point for any internal CRUD app.</p>
+      <div class="code-wrap"><span class="code-label">Agent prompt</span><pre><code>Build an admin dashboard in Next.js that:
+- Uses Replit Auth; only users with email ending in @mycompany.com can log in
+- Reads from a "customers" table in Postgres (id, name, email, plan, created_at)
+- Shows a paginated table with search and filter by plan
+- Edit modal lets admins change plan and save back
+- Audit log table records every edit with (actor_email, customer_id, before, after, at)
+Deploy as Autoscale. Pre-populate 50 demo customer rows.</code></pre></div>
+    </div>
+
+    <div class="idea">
+      <div class="idea-header">
+        <span class="idea-badge">RAG · Reserved VM</span>
+        <span class="idea-title">Slack bot that answers from your docs</span>
+      </div>
+      <p class="idea-desc">Upload docs, bot answers questions in Slack with citations. Python + Slack SDK + OpenAI embeddings + Postgres pgvector.</p>
+      <div class="code-wrap"><span class="code-label">Agent prompt</span><pre><code>Build a Slack bot in Python that answers questions using a docs corpus:
+- On startup, reads /docs/*.md, chunks each file into 400-token pieces
+- Embeds every chunk with OpenAI text-embedding-3-small, stores in Postgres pgvector
+- When @-mentioned, embeds the query, finds the top 5 chunks by cosine similarity
+- Generates an answer with gpt-4o-mini using only those chunks as context
+- Replies in thread with the answer and a "Sources:" list of filenames
+Deploy as Reserved VM, Background Worker. Use Slack Socket Mode (no webhook needed).
+Ask me for the Slack app token, bot token, and OpenAI API key.</code></pre></div>
+    </div>
+
+    <div class="idea">
+      <div class="idea-header">
+        <span class="idea-badge">API GATEWAY · Autoscale</span>
+        <span class="idea-title">OpenAI proxy with rate limiting</span>
+      </div>
+      <p class="idea-desc">An internal endpoint your frontend calls instead of OpenAI directly — so API keys stay server-side, costs get tracked, and rate limits get enforced per user.</p>
+      <div class="code-wrap"><span class="code-label">Agent prompt</span><pre><code>Build a FastAPI service that proxies OpenAI:
+- POST /v1/chat/completions accepts an OpenAI-shaped request
+- Requires an x-user-id header; validates that user exists in Replit DB
+- Rate limits to 30 requests per user per hour (store counts in Replit DB)
+- Tracks token usage per user in Postgres
+- Returns the OpenAI response verbatim, plus a x-tokens-remaining header
+Deploy as Autoscale. Ask me for the OpenAI API key.</code></pre></div>
+    </div>
+
+    <div class="idea">
+      <div class="idea-header">
+        <span class="idea-badge">PORTFOLIO · Static</span>
+        <span class="idea-title">Dynamic portfolio from JSON</span>
+      </div>
+      <p class="idea-desc">Designer-friendly portfolio site where the content lives in a JSON file you edit. No CMS, no database — perfect for freelancers and students.</p>
+      <div class="code-wrap"><span class="code-label">Agent prompt</span><pre><code>Build a portfolio site in Astro with Tailwind that:
+- Reads projects from data/projects.json with fields:
+  title, year, client, description, tags[], image, links{live,github,case_study}
+- Home page: hero bio + grid of 6 featured projects
+- /work page: all projects with tag filters
+- /about page: longer bio + timeline of roles from data/bio.json
+- /contact page: form that posts to an email service (use Resend)
+- Dark mode by default, elegant design, serif headings + sans body
+Deploy as Static. Ask me for the Resend API key.</code></pre></div>
+    </div>
+
+  </div>
+
+  <div class="section-nav">
+    <a class="sn-btn sn-prev" href="#scheduled"><span class="sn-label" data-i18n="prev">Previous</span><span class="sn-name">Scheduled</span></a>
+    <a class="sn-btn sn-next" href="#gallery"><span class="sn-label" data-i18n="next">Next</span><span class="sn-name">Generation gallery</span></a>
+  </div>
+</article>
+<article class="section-article" data-section="gallery">
+  <div class="breadcrumb"><a href="#" class="crumb" data-i18n="back_home">← Home</a><span class="crumb-sep">/</span><span class="crumb-cat">Build</span></div>
+
+  <span class="section-num">§ gallery · 16 examples</span>
+  <h2>Generation gallery</h2>
+  <p>Everything Agent can make, by output type. Each example is a concrete, real-life thing — with a paste-ready prompt. Pair with the right deployment type (see <a href="#deploy-overview">§ deployment overview</a>).</p>
+
+  <div class="callout tip">
+    <div class="callout-label">How to use the gallery</div>
+    <p style="margin:0;">Browse by type, find a shape that matches what you want, paste the prompt into a new Repl's Agent chat. Edit freely — swap the subject, add features, change the stack. These are starting points, not finish lines.</p>
+  </div>
+
+  <h3>🎨 Animation &amp; visual effects</h3>
+  <div class="idea-grid">
+
+    <div class="idea">
+      <div class="idea-header">
+        <span class="idea-badge">WEB · STATIC</span>
+        <span class="idea-title">Breathing-circle meditation timer</span>
+      </div>
+      <p class="idea-desc">A single-page timer with an animated circle that expands on inhale and contracts on exhale. Preset breathing patterns (4-7-8, box breathing). Preferences saved to localStorage.</p>
+      <div class="code-wrap"><span class="code-label">Agent prompt</span><pre><code>Build a single-page meditation timer. A circle in the center expands during
+inhale (4s) and contracts during exhale (6s), with smooth CSS animations.
+Show the current breath phase in text below. Preset selector: 4-7-8, box
+breathing, and custom intervals. Session length options: 5/10/20 min. Save
+preferences to localStorage. Warm dark palette, no JS animation libraries.</code></pre></div>
+    </div>
+
+    <div class="idea">
+      <div class="idea-header">
+        <span class="idea-badge">WEB · STATIC</span>
+        <span class="idea-title">Interactive particle starfield</span>
+      </div>
+      <p class="idea-desc">Full-screen canvas with 500 particles that behave like stars. Mouse movement and clicks interact with the field. Silent, mesmerizing, 60 fps.</p>
+      <div class="code-wrap"><span class="code-label">Agent prompt</span><pre><code>Create an HTML page with a full-screen canvas showing 500 white particles
+on a black background. Each particle drifts slowly with slight random motion.
+On mouse move, particles near the cursor swim away with smooth easing. On
+click, emit an expanding ripple that pushes nearby particles outward. Subtle
+color variation between bluish and warm white. Must hold a steady 60fps.</code></pre></div>
+    </div>
+
+    <div class="idea">
+      <div class="idea-header">
+        <span class="idea-badge">WEB · 3D</span>
+        <span class="idea-title">Scroll-driven 3D product showcase</span>
+      </div>
+      <p class="idea-desc">A 3D model that rotates and re-frames as the user scrolls. Used for product launches, portfolio hero sections, interactive tutorials.</p>
+      <div class="code-wrap"><span class="code-label">Agent prompt</span><pre><code>Build a scroll-driven 3D showcase using Three.js. Load a GLTF model (use a
+free model of a headphone as placeholder). As the user scrolls, the camera
+smoothly orbits the model through 4 predefined positions, each synced to a
+text section that fades in beside it. Smooth easing between positions,
+subtle ambient lighting, gently rotating idle state at top and bottom.
+Deploy as Static. Mobile-responsive with simplified effects.</code></pre></div>
+    </div>
+
+  </div>
+
+  <h3>🌐 Websites &amp; landing pages</h3>
+  <div class="idea-grid">
+
+    <div class="idea">
+      <div class="idea-header">
+        <span class="idea-badge">WEB · STATIC</span>
+        <span class="idea-title">Photographer portfolio with lightbox</span>
+      </div>
+      <p class="idea-desc">Elegant portfolio site: masonry grid, click-to-enlarge lightbox with keyboard nav, about page, contact form.</p>
+      <div class="code-wrap"><span class="code-label">Agent prompt</span><pre><code>Build a photographer portfolio in Astro. Read images from /photos/ grouped
+into subfolders (portraits, landscape, events, travel). Home page shows a
+responsive masonry grid of all photos. Click opens a full-screen lightbox
+with arrow-key navigation, swipe on mobile, ESC to close. About page reads
+bio from /content/about.md. Contact page has a form that posts to Resend.
+Minimal serif typography, dark mode by default. Deploy as Static.</code></pre></div>
+    </div>
+
+    <div class="idea">
+      <div class="idea-header">
+        <span class="idea-badge">WEB · AUTOSCALE</span>
+        <span class="idea-title">Restaurant menu with reservations</span>
+      </div>
+      <p class="idea-desc">Warm, hospitable site for a small restaurant. Menu by course, reservation form that writes to a Google Sheet, mobile-first layout.</p>
+      <div class="code-wrap"><span class="code-label">Agent prompt</span><pre><code>Build a restaurant site for "Casa Olive" (imaginary Mediterranean bistro):
+- Hero with large cover photo and tagline
+- Menu page: 4 sections (starters, mains, desserts, drinks), each item has
+  name, description, price, dietary tags (VG, GF, spicy)
+- Reservation form: name, email, party size, date, time, notes. On submit,
+  posts to a Google Sheets Apps Script webhook
+- About page with story and chef bio
+- Warm terracotta + ivory palette, serif headings, mobile-first
+Deploy frontend as Static, the tiny form handler as Autoscale.</code></pre></div>
+    </div>
+  </div>
+
+  <h3>🎮 Games &amp; interactive</h3>
+  <div class="idea-grid">
+
+    <div class="idea">
+      <div class="idea-header">
+        <span class="idea-badge">GAME · STATIC</span>
+        <span class="idea-title">Daily word puzzle with share</span>
+      </div>
+      <p class="idea-desc">Wordle-style 5-letter daily puzzle. Shareable emoji grid, streak tracker, keyboard hints. Seeded by date so everyone plays the same word.</p>
+      <div class="code-wrap"><span class="code-label">Agent prompt</span><pre><code>Build a Wordle-style daily word puzzle in React with Tailwind:
+- 5-letter target word changes each day, seeded by UTC date from a word list
+- 6 guess rows with green/yellow/gray tile feedback
+- On-screen keyboard that reflects tile states
+- After win/loss, show a "Share" button that copies emoji-grid result to
+  clipboard, formatted "MyGuess #124 · 4/6" with the colored-square grid
+- Streak counter, play history, best-guess distribution chart in a modal
+- Accessible keyboard input for physical and on-screen keyboards
+Deploy as Static.</code></pre></div>
+    </div>
+
+    <div class="idea">
+      <div class="idea-header">
+        <span class="idea-badge">GAME · AUTOSCALE</span>
+        <span class="idea-title">Typing speed test with WPM graph</span>
+      </div>
+      <p class="idea-desc">Live WPM counter as you type. Three difficulty modes. Graph of your WPM across the test. Personal bests saved.</p>
+      <div class="code-wrap"><span class="code-label">Agent prompt</span><pre><code>Build a typing speed test:
+- Pick a random 200-word paragraph from a pool of three difficulties:
+  common words, news articles, code snippets (user selects at start)
+- User types below; characters highlight green (correct) / red (wrong) in real time
+- Live WPM and accuracy counters update each second
+- When finished (or 60s elapsed): show Chart.js line chart of WPM across
+  15-second intervals, plus accuracy, longest error-free streak, total errors
+- Personal best per difficulty in Replit DB, keyed by anonymous browser ID
+Deploy as Autoscale.</code></pre></div>
+    </div>
+  </div>
+
+  <h3>📊 Dashboards &amp; data apps</h3>
+  <div class="idea-grid">
+
+    <div class="idea">
+      <div class="idea-header">
+        <span class="idea-badge">DATA · AUTOSCALE</span>
+        <span class="idea-title">Personal finance dashboard from CSV</span>
+      </div>
+      <p class="idea-desc">Upload bank transaction CSV, get auto-categorized charts: spending by category, biggest transactions, monthly trend, net income.</p>
+      <div class="code-wrap"><span class="code-label">Agent prompt</span><pre><code>Build a personal finance dashboard in Next.js:
+- Replit Auth for login
+- Upload a CSV of bank transactions (columns: date, description, amount)
+- Auto-categorize with a rules engine (regex → category mapping, default
+  rules seeded for common merchants, user can add/edit rules in a settings page)
+- Dashboard: monthly spending bar chart, top-10 categories pie, 5 biggest
+  single transactions this month, net-income trend over past 12 months
+- Store transactions &amp; rules in Postgres, per-user
+Use Recharts. Deploy as Autoscale. Ask me for nothing else — use demo data
+until user uploads.</code></pre></div>
+    </div>
+
+    <div class="idea">
+      <div class="idea-header">
+        <span class="idea-badge">DATA · AUTOSCALE</span>
+        <span class="idea-title">GitHub contribution heatmap &amp; stats</span>
+      </div>
+      <p class="idea-desc">Enter a GitHub username, see their year of contributions as a heatmap plus analytics: longest streak, busiest weekday, total commits.</p>
+      <div class="code-wrap"><span class="code-label">Agent prompt</span><pre><code>Build a tool that takes a GitHub username and displays:
+- Year-view contribution heatmap styled like GitHub's (52 weeks × 7 days,
+  color intensity by commit count)
+- Stats panel: longest streak, current streak, busiest day-of-week,
+  total commits, most productive month
+- "Export as PNG" button using html2canvas
+Use the GitHub REST API (no auth needed for public data). Cache per-user
+responses in Replit DB for 1 hour to avoid rate limits. Clean card layout,
+mobile-responsive. Deploy as Autoscale.</code></pre></div>
+    </div>
+  </div>
+
+  <h3>📱 Mobile-first / PWA</h3>
+  <div class="idea-grid">
+
+    <div class="idea">
+      <div class="idea-header">
+        <span class="idea-badge">PWA · STATIC</span>
+        <span class="idea-title">Installable meditation app with streaks</span>
+      </div>
+      <p class="idea-desc">Works offline, installable on iOS and Android, web push reminders, streak tracker, ambient sound library.</p>
+      <div class="code-wrap"><span class="code-label">Agent prompt</span><pre><code>Build a PWA meditation app:
+- Sessions of 5/10/20 minutes with ambient sound options (rain, ocean,
+  forest, silence) — include royalty-free audio files
+- Streak tracker (consecutive days practiced) with visual calendar
+- Daily reminder via web push, user picks the hour in settings
+- Installable on iOS and Android — proper manifest.json, service worker
+  for offline support, apple-touch-icon
+- Dark orange-tinted palette, one-thumb friendly UI, big tap targets
+Deploy as Static with service worker. All data in localStorage.</code></pre></div>
+    </div>
+
+    <div class="idea">
+      <div class="idea-header">
+        <span class="idea-badge">PWA · AUTOSCALE</span>
+        <span class="idea-title">Shared grocery list that syncs</span>
+      </div>
+      <p class="idea-desc">One household, one list, up to 5 people. Check off items on your phone, others see it in seconds. Magic-link login.</p>
+      <div class="code-wrap"><span class="code-label">Agent prompt</span><pre><code>Build a shared grocery list PWA:
+- Magic-link email login (Resend)
+- Households of up to 5 people share a single list
+- Add/check-off/remove items with live sync (poll Replit DB every 3 seconds)
+- See who checked what, with color-coded initials
+- Free-text notes per item ("from the Asian aisle")
+- Offline-first: queued changes sync when back online
+- List-first UI, single-handed thumb-reach, huge swipe-to-delete
+Deploy frontend as Static, sync API as Autoscale.</code></pre></div>
+    </div>
+  </div>
+
+  <h3>🎬 Video &amp; media generation</h3>
+  <div class="idea-grid">
+
+    <div class="idea">
+      <div class="idea-header">
+        <span class="idea-badge">MEDIA · RESERVED VM</span>
+        <span class="idea-title">Podcast → vertical clips for social</span>
+      </div>
+      <p class="idea-desc">Upload an MP3, get three 60-second vertical clips with waveform animation and auto-captions, ready for Reels/TikTok/Shorts.</p>
+      <div class="code-wrap"><span class="code-label">Agent prompt</span><pre><code>Build a web tool for turning podcast episodes into vertical social clips:
+- User uploads an MP3 (up to 2 hours)
+- Backend transcribes with OpenAI Whisper, scores each minute for "quotability"
+  (high info density, complete thoughts, no filler)
+- Auto-picks the top 3 clips (55-65 seconds each), trims MP3 accordingly
+- For each clip, renders a 1080x1920 MP4 with ffmpeg: waveform animation
+  background, word-by-word karaoke captions, podcast name in top bar,
+  speaker name/timestamp in bottom bar
+- Preview each clip in the browser, one-click download
+Needs ffmpeg (add to replit.nix). Deploy as Reserved VM Small because
+processing takes a minute. Ask me for OpenAI API key.</code></pre></div>
+    </div>
+
+    <div class="idea">
+      <div class="idea-header">
+        <span class="idea-badge">MEDIA · AUTOSCALE</span>
+        <span class="idea-title">Blog post → tweet thread + images</span>
+      </div>
+      <p class="idea-desc">Paste a blog URL, get a ready-to-post tweet thread with one generated image per tweet. Edit before export.</p>
+      <div class="code-wrap"><span class="code-label">Agent prompt</span><pre><code>Build a web tool that turns blog posts into tweet threads:
+- User pastes a blog post URL
+- Fetch the page, extract main article content with Readability algorithm
+- Use GPT-4o-mini to break it into a 5-tweet thread, each tweet ≤ 280 chars,
+  ending in a hook → the next one
+- For each tweet, call an image model (DALL-E 3 or stability.ai) to generate
+  a matching square image
+- Editable preview: each tweet in a card, click to edit text, regenerate
+  image button per card
+- Export as JSON ready for Buffer, or as a plain text file
+Deploy as Autoscale. Ask me for OpenAI API key.</code></pre></div>
+    </div>
+  </div>
+
+  <h3>🔧 Tools &amp; utilities</h3>
+  <div class="idea-grid">
+
+    <div class="idea">
+      <div class="idea-header">
+        <span class="idea-badge">TOOL · AUTOSCALE</span>
+        <span class="idea-title">URL shortener with click analytics</span>
+      </div>
+      <p class="idea-desc">Paste a long URL, get a short one. Then: dashboard of clicks, referrers, countries, over time.</p>
+      <div class="code-wrap"><span class="code-label">Agent prompt</span><pre><code>Build a URL shortener:
+- Landing: form to paste a long URL, returns a short code (6-char base62)
+- GET /:code redirects to the target URL and logs a click (ip, referrer,
+  user-agent, country from Cloudflare CF-IPCountry header, timestamp)
+- Per-code dashboard at /:code/stats: total clicks, unique visitors,
+  top referrers, country breakdown, clicks-over-time line chart
+- Replit Auth: only creator sees stats; public link redirects work for all
+- Postgres tables: links(id, code, target, owner_email, created_at),
+  clicks(link_id, ip_hash, referrer, country, user_agent, at)
+Deploy as Autoscale.</code></pre></div>
+    </div>
+
+    <div class="idea">
+      <div class="idea-header">
+        <span class="idea-badge">TOOL · AUTOSCALE</span>
+        <span class="idea-title">PDF invoice generator</span>
+      </div>
+      <p class="idea-desc">Simple form → professional PDF invoice, downloaded immediately. Three template choices. Past invoices saved per user.</p>
+      <div class="code-wrap"><span class="code-label">Agent prompt</span><pre><code>Build a PDF invoice generator:
+- Web form: your company info, client info, line items (description, qty,
+  unit price), tax rate %, notes field, payment terms
+- Template picker: Minimal, Classic, Modern (three different CSS styles)
+- On submit, render HTML invoice with chosen template, convert to PDF with
+  Puppeteer, download immediately with filename "invoice-&lt;client&gt;-&lt;date&gt;.pdf"
+- Save invoice metadata per user in Replit DB (Replit Auth), "Past invoices"
+  page to view/download again
+- Sensible totals math: subtotal, tax, total with currency formatting
+Deploy as Autoscale.</code></pre></div>
+    </div>
+  </div>
+
+  <h3>✨ Creative &amp; generative</h3>
+  <div class="idea-grid">
+
+    <div class="idea">
+      <div class="idea-header">
+        <span class="idea-badge">CREATIVE · AUTOSCALE</span>
+        <span class="idea-title">Generative art from daily news</span>
+      </div>
+      <p class="idea-desc">A new piece of algorithmic art every day, with its shapes and palette derived from today's top news headlines.</p>
+      <div class="code-wrap"><span class="code-label">Agent prompt</span><pre><code>Build a page that shows a new generative-art piece every day:
+- At midnight UTC, fetch the top 10 headlines from Hacker News
+- Extract word frequencies and sentiment as a seed for p5.js art:
+  - Sentiment → palette (calm blues for neutral, warm for positive,
+    cool/grey for negative)
+  - Word count → number of shapes
+  - Top nouns → shape types (circles, lines, polygons)
+- Render full-screen, save snapshot as PNG to Object Storage
+- "Archive" page: calendar view, click any past date to see that day's piece
+  with its headline seed
+Deploy as Autoscale. Use a Scheduled daily job to pre-render at midnight.</code></pre></div>
+    </div>
+
+    <div class="idea">
+      <div class="idea-header">
+        <span class="idea-badge">CREATIVE · AUTOSCALE</span>
+        <span class="idea-title">AI logo generator for small businesses</span>
+      </div>
+      <p class="idea-desc">Type company name + industry + three vibe words, get four logo variants as downloadable SVGs. Keep a history of past generations.</p>
+      <div class="code-wrap"><span class="code-label">Agent prompt</span><pre><code>Build a logo generator:
+- Input form: company name, industry (dropdown of 30), three vibe words
+  (freeform, e.g., "bold, warm, modern")
+- Call an SVG-generation model (or OpenAI with a strict SVG-only system prompt)
+  to return 4 distinct logo variants as inline SVG
+- Show side-by-side in a 2×2 grid, click to enlarge, "Download SVG" button
+  per variant, "Download PNG" via html2canvas
+- Keep last 10 generations in localStorage, show as a history sidebar
+- Playful UI with soft gradients, generous whitespace
+Deploy as Autoscale. Ask me for OpenAI API key.</code></pre></div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-label">Remember</div>
+    <p style="margin:0;">These prompts are meant to be edited. Rename the subject, swap the stack ("use Svelte instead"), change the services ("use Supabase instead of Postgres"), scale the scope up or down. Agent handles all of that.</p>
+  </div>
+
+  <div class="section-nav">
+    <a class="sn-btn sn-prev" href="#recipes"><span class="sn-label" data-i18n="prev">Previous</span><span class="sn-name">Build recipes</span></a>
+    <a class="sn-btn sn-next" href="#multiplayer"><span class="sn-label" data-i18n="next">Next</span><span class="sn-name">Multiplayer</span></a>
+  </div>
+</article>
+<article class="section-article" data-section="multiplayer">
+  <div class="breadcrumb"><a href="#" class="crumb" data-i18n="back_home">← Home</a><span class="crumb-sep">/</span><span class="crumb-cat">Collaborate & integrate</span></div>
+
+  <span class="section-num">§ 21</span>
+  <h2>Multiplayer</h2>
+  <p>Real-time co-editing. Multiple people in the same Repl at the same time, each with their own cursor, seeing each other's changes live. Like Google Docs, but for code.</p>
+
+  <h3>Inviting people</h3>
+  <p>Click the Share button in any Repl. Options:</p>
+  <ul>
+    <li><strong>Invite by email</strong> — gives specific people edit access</li>
+    <li><strong>Invite link</strong> — anyone with the link can join (Starter+ is read-only for viewers, Core+ allows editors)</li>
+    <li><strong>Workspace members</strong> — on Pro, everyone in your workspace gets access by default</li>
+  </ul>
+
+  <h3>How it feels</h3>
+  <p>Each collaborator gets a colored cursor with their username. You see their typing in real time. Multiple people can edit different files simultaneously without conflicts. The shell and console are shared — you can literally watch someone debug.</p>
+
+  <h3>Where it shines</h3>
+  <ul>
+    <li>Pair programming across time zones</li>
+    <li>Live interviews (technical or coding tests)</li>
+    <li>Teaching and tutoring — both screens show the same code</li>
+    <li>Workshops and bootcamps</li>
+    <li>Code reviews that aren't async</li>
+  </ul>
+
+  <h3>Handling conflicts</h3>
+  <p>Replit uses operational transformation under the hood — conflicting edits are merged automatically when possible. When they aren't, the last write wins. For higher-stakes collaboration, pair with GitHub sync and treat the Repl as the shared working copy.</p>
+
+  <div class="callout">
+    <div class="callout-label">Tip</div>
+    <p style="margin:0;">Multiplayer tests can run up to 6 people simultaneously without noticeable lag. Past that, you'll start seeing occasional sync delays — for big groups, break into smaller Repls or use a shared GitHub repo instead.</p>
+  </div>
+
+  <div class="section-nav">
+    <a class="sn-btn sn-prev" href="#gallery"><span class="sn-label" data-i18n="prev">Previous</span><span class="sn-name">Generation gallery</span></a>
+    <a class="sn-btn sn-next" href="#integrations"><span class="sn-label" data-i18n="next">Next</span><span class="sn-name">Integrations</span></a>
+  </div>
+</article>
+<article class="section-article" data-section="integrations">
+  <div class="breadcrumb"><a href="#" class="crumb" data-i18n="back_home">← Home</a><span class="crumb-sep">/</span><span class="crumb-cat">Collaborate & integrate</span></div>
+
+  <span class="section-num">§ 21</span>
+  <h2>Integrations</h2>
+  <p>Replit has 100+ integrations (called "connectors") that Agent can wire up for you. When your prompt mentions a service, Agent adds the connector, prompts for credentials, writes the integration code, and stores keys in Secrets.</p>
+
+  <h3>Popular connectors</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Category</th><th>Services</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Payments</strong></td><td>Stripe, Stripe Checkout, PayPal</td></tr>
+      <tr><td><strong>AI providers</strong></td><td>OpenAI, Anthropic, Mistral, Google AI</td></tr>
+      <tr><td><strong>Productivity</strong></td><td>Notion, Google Workspace, Slack, Microsoft 365</td></tr>
+      <tr><td><strong>Design &amp; assets</strong></td><td>Figma, Unsplash, Cloudinary</td></tr>
+      <tr><td><strong>Databases &amp; warehouses</strong></td><td>BigQuery, Snowflake, Databricks, Supabase</td></tr>
+      <tr><td><strong>CRM &amp; support</strong></td><td>Salesforce, HubSpot, Zendesk, Intercom</td></tr>
+      <tr><td><strong>Communication</strong></td><td>Discord, Telegram, Twilio, SendGrid, Resend</td></tr>
+      <tr><td><strong>Auth</strong></td><td>Replit Auth (built-in), Auth0, Clerk</td></tr>
+      <tr><td><strong>Storage</strong></td><td>S3, Google Cloud Storage, Replit Object Storage</td></tr>
+      <tr><td><strong>Analytics</strong></td><td>PostHog, Mixpanel, Plausible</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>How to use them</h3>
+  <p>Two ways:</p>
+  <ol>
+    <li><strong>In Agent prompts</strong> — "Add Stripe Checkout for a $9/month tier." Agent installs the SDK, writes the integration, prompts for the API key, and stores it in Secrets.</li>
+    <li><strong>Manually via Secrets</strong> — add your API keys to Secrets, use the service's SDK directly. Works for any integration regardless of whether Replit has a named connector.</li>
+  </ol>
+
+  <h3>Secrets sync to deployment</h3>
+  <p>Since December 2025, workspace Secrets sync automatically to deployments — so when Agent sets up Stripe in dev and you deploy, the Stripe key follows. You can also set deployment-only secrets (like a live-mode Stripe key) that don't exist in the workspace.</p>
+
+  <h3>Built-in services don't need connectors</h3>
+  <p>Replit Auth, Replit DB, Postgres, Object Storage, and Secrets itself don't need connectors — they're part of the platform. Agent can call them directly without asking for credentials.</p>
+
+  <div class="section-nav">
+    <a class="sn-btn sn-prev" href="#multiplayer"><span class="sn-label" data-i18n="prev">Previous</span><span class="sn-name">Multiplayer</span></a>
+    <a class="sn-btn sn-next" href="#replit-api"><span class="sn-label" data-i18n="next">Next</span><span class="sn-name">API & CLI</span></a>
+  </div>
+</article>
+<article class="section-article" data-section="replit-api">
+  <div class="breadcrumb"><a href="#" class="crumb" data-i18n="back_home">← Home</a><span class="crumb-sep">/</span><span class="crumb-cat">Reference</span></div>
+
+  <span class="section-num">§ 22</span>
+  <h2>API &amp; CLI</h2>
+  <p>Replit itself is programmable. The API lets you create, list, and manage Repls from scripts. The CLI runs Replit workflows from your terminal. Both are useful when you want to integrate Replit into your own tooling or automate Repl creation.</p>
+
+  <h3>Replit API</h3>
+  <p>REST-ish endpoints for workspaces, Repls, deployments, secrets, and more. Auth via a personal access token you generate in account settings. Full reference: <a href="https://docs.replit.com" target="_blank">docs.replit.com</a>.</p>
+  <div class="code-wrap"><span class="code-label">curl · list your Repls</span><pre><code>curl -H <span class="str">"Authorization: Bearer $REPLIT_TOKEN"</span> \
+  https://replit.com/api/v1/repls</code></pre></div>
+
+  <h3>Replit CLI</h3>
+  <p>The <code>replit</code> command-line tool lets you push/pull code between local files and Repls, manage secrets, trigger deployments, and stream logs.</p>
+  <div class="code-wrap"><span class="code-label">shell</span><pre><code><span class="cmt"># install</span>
+npm install -g @replit/cli
+
+<span class="cmt"># login</span>
+replit login
+
+<span class="cmt"># push local dir to a Repl</span>
+replit push my-repl
+
+<span class="cmt"># stream deployment logs</span>
+replit logs --deployment my-app --follow</code></pre></div>
+
+  <h3>GitHub sync</h3>
+  <p>Every Repl can be bound to a GitHub repo. Connect your GitHub account, pick a repo, and changes flow in both directions — commits in your Repl push to GitHub, pushes to GitHub appear in the Repl. There's a 30–60 second lag in either direction; for urgent merges, push the Repl first.</p>
+
+  <h3>Webhooks</h3>
+  <p>Replit can send webhooks on deployment events — useful for posting to Slack when prod deploys, updating a dashboard, or triggering downstream automation. Configure in deployment settings.</p>
+
+  <h3>ChatGPT plugin / MCP</h3>
+  <p>Since late 2024, Replit has exposed its workspace as an MCP server — useful when you want an external AI agent (Claude Desktop, ChatGPT plugins, custom agents) to be able to read and modify your Repls. Enable in account settings → Developer → MCP.</p>
+
+  <div class="section-nav">
+    <a class="sn-btn sn-prev" href="#integrations"><span class="sn-label" data-i18n="prev">Previous</span><span class="sn-name">Integrations</span></a>
+    <a class="sn-btn sn-next" href="#resources"><span class="sn-label" data-i18n="next">Next</span><span class="sn-name">Resources</span></a>
+  </div>
+</article>
+<article class="section-article" data-section="resources">
+  <div class="breadcrumb"><a href="#" class="crumb" data-i18n="back_home">← Home</a><span class="crumb-sep">/</span><span class="crumb-cat">Reference</span></div>
+
+  <span class="section-num">§ 23</span>
+  <h2>Resources</h2>
+
+  <h4>Official</h4>
+  <ul>
+    <li><a href="https://replit.com" target="_blank">replit.com</a> — home, sign up, explore templates</li>
+    <li><a href="https://docs.replit.com" target="_blank">docs.replit.com</a> — official documentation</li>
+    <li><a href="https://replit.com/products/agent" target="_blank">replit.com/products/agent</a> — Agent 4 product page</li>
+    <li><a href="https://blog.replit.com" target="_blank">blog.replit.com</a> — announcements and engineering posts</li>
+    <li><a href="https://status.replit.com" target="_blank">status.replit.com</a> — uptime and incidents</li>
+  </ul>
+
+  <h4>Key reference pages</h4>
+  <ul>
+    <li><a href="https://docs.replit.com/cloud-services/deployments" target="_blank">Deployments overview</a></li>
+    <li><a href="https://docs.replit.com/cloud-services/deployments/reserved-vm-deployments" target="_blank">Reserved VM deployments</a></li>
+    <li><a href="https://blog.replit.com/autoscale" target="_blank">Autoscale launch post</a></li>
+    <li><a href="https://blog.replit.com/pro-plan" target="_blank">Pro plan announcement (Feb 2026)</a></li>
+    <li><a href="https://blog.replit.com/2025-replit-in-review" target="_blank">2025 Replit in Review</a></li>
+  </ul>
+
+  <h4>Community</h4>
+  <ul>
+    <li><a href="https://replit.discourse.group" target="_blank">Replit forum</a> — official community</li>
+    <li><a href="https://replit.com/bounties" target="_blank">Bounties</a> — paid jobs for Replit builders</li>
+    <li><a href="https://reddit.com/r/replit" target="_blank">r/replit</a> — subreddit</li>
+    <li><a href="https://twitter.com/replit" target="_blank">@replit on X</a></li>
+  </ul>
+
+  <h4>Developer tools</h4>
+  <ul>
+    <li><a href="https://www.npmjs.com/package/@replit/cli" target="_blank">@replit/cli</a> — command-line interface</li>
+    <li><a href="https://www.npmjs.com/package/@replit/database" target="_blank">@replit/database</a> — Node SDK for Replit DB</li>
+    <li><a href="https://www.npmjs.com/package/@replit/object-storage" target="_blank">@replit/object-storage</a> — Node SDK for Object Storage</li>
+    <li><a href="https://pypi.org/project/replit" target="_blank">replit (PyPI)</a> — Python SDK (DB, Object Storage, Auth)</li>
+  </ul>
+
+  <h4>Referral</h4>
+  <p>If you're signing up, using a friend's referral link gives you bonus credits. Search your network — or grab yours from account settings after signup and pass it on.</p>
+
+  <div class="section-nav">
+    <a class="sn-btn sn-prev" href="#replit-api"><span class="sn-label" data-i18n="prev">Previous</span><span class="sn-name">API & CLI</span></a>
+    <span></span>
+  </div>
+</article>
+  </div>
+</div>
+
+</main>
+
+<!-- Command palette -->
+<div class="cmdk-backdrop" id="cmdk" onclick="handleCmdkClick(event)">
+  <div class="cmdk" onclick="event.stopPropagation()">
+    <div class="cmdk-search">
+      <span class="cmdk-icon">⌕</span>
+      <input class="cmdk-input" id="cmdk-input" placeholder="Search everything…" autocomplete="off">
+    </div>
+    <div class="cmdk-results" id="cmdk-results"></div>
+    <div class="cmdk-hint" id="cmdk-hint">Type to filter · ↑↓ to move · ↵ to open · esc to close</div>
+  </div>
+</div>
+
+<!-- Mobile sidebar toggle -->
+<button class="sidebar-toggle" id="sb-toggle" onclick="toggleSidebar()">☰</button>
+
+<footer>
+  <div class="footer-ornament">❦</div>
+  <div class="footer-row">
+    <span class="pixel-pet" id="pet" onclick="petClick()">🐱</span>
+    <span>Workshop-DIY</span>
+    <span>·</span>
+    <span id="footer-powered">powered by</span>
+    <a href="https://abourdim.github.io/tools/" target="_blank">abourdim</a>
+    <span>·</span>
+    <span class="hijri" id="hijri"></span>
+  </div>
+</footer>
+
+<canvas id="matrix"></canvas>
+
+<script>
+  const I18N = {"en": {"splash_tag": "Workshop-DIY", "splash_sub": "Replit · Field Guide", "title_main": "Describe it,", "title_em": "deploy it,", "title_end": "share the link.", "tagline": "A complete, copy-ready reference for building and shipping apps on Replit — from sign-up to Agent, from key-value stores to always-on VMs, plus ten prompts that build real things from a single sentence.", "qs_title": "From idea to live URL in 60 seconds", "qs_desc": "Three steps. No local setup. No config files.", "qs_s1": "01 · SIGN UP", "qs_s2": "02 · DESCRIBE", "qs_s3": "03 · DEPLOY", "browse_title": "Browse the guide", "browse_desc": "Pick a card to dive in. Press ⌘K / Ctrl+K anytime to search.", "search_placeholder": "Search everything…", "search_hint": "Type to filter · ↑↓ to move · ↵ to open · esc to close", "back_home": "← Home", "prev": "Previous", "next": "Next", "search_btn": "Search", "theme_label": "Theme", "lang_label": "Lang", "sound_label": "Sound", "status_ready": "Ready", "footer_powered": "powered by", "nothing_found": "Nothing matches."}, "fr": {"splash_tag": "Workshop-DIY", "splash_sub": "Replit · Guide", "title_main": "Décris-le,", "title_em": "déploie-le,", "title_end": "partage le lien.", "tagline": "Référence complète et copy-paste pour construire et livrer des apps sur Replit — de l'inscription à Agent, des bases clé-valeur aux VM toujours en ligne, plus dix prompts qui construisent des vraies choses à partir d'une seule phrase.", "qs_title": "De l'idée à l'URL en 60 secondes", "qs_desc": "Trois étapes. Zéro installation locale. Zéro config.", "qs_s1": "01 · INSCRIPTION", "qs_s2": "02 · DÉCRIRE", "qs_s3": "03 · DÉPLOYER", "browse_title": "Explorer le guide", "browse_desc": "Choisis une carte. Appuie sur ⌘K / Ctrl+K à tout moment pour chercher.", "search_placeholder": "Rechercher…", "search_hint": "Écris pour filtrer · ↑↓ naviguer · ↵ ouvrir · esc fermer", "back_home": "← Accueil", "prev": "Précédent", "next": "Suivant", "search_btn": "Rechercher", "theme_label": "Thème", "lang_label": "Langue", "sound_label": "Son", "status_ready": "Prêt", "footer_powered": "propulsé par", "nothing_found": "Aucun résultat."}, "ar": {"splash_tag": "ورشة-أفعلها-بنفسك", "splash_sub": "ريبليت · دليل ميداني", "title_main": "صِفْها،", "title_em": "انشُرها،", "title_end": "شارك الرابط.", "tagline": "مرجع شامل لبناء وإطلاق التطبيقات على ريبليت — من التسجيل إلى الوكيل، ومن قواعد المفاتيح-القيمة إلى الخوادم الدائمة، وعشرة أوامر تبني أشياء حقيقية من جملة واحدة.", "qs_title": "من الفكرة إلى رابط حي في 60 ثانية", "qs_desc": "ثلاث خطوات. بدون تثبيت محلي. بدون ملفات تهيئة.", "qs_s1": "01 · التسجيل", "qs_s2": "02 · الوصف", "qs_s3": "03 · النشر", "browse_title": "تصفح الدليل", "browse_desc": "اختر بطاقة. اضغط ⌘K للبحث في أي وقت.", "search_placeholder": "ابحث…", "search_hint": "اكتب للتصفية · ↑↓ للتنقل · ↵ للفتح · esc للإغلاق", "back_home": "الرئيسية ←", "prev": "السابق", "next": "التالي", "search_btn": "بحث", "theme_label": "السمة", "lang_label": "اللغة", "sound_label": "الصوت", "status_ready": "جاهز", "footer_powered": "مدعوم بواسطة", "nothing_found": "لا توجد نتائج."}};
+  const MELODIES = {"mosque": [329.63, 392.0, 523.25], "zellige": [440.0, 523.25, 659.25], "andalus": [293.66, 369.99, 440.0], "space": [523.25, 659.25, 783.99], "jungle": [261.63, 329.63, 392.0], "robot": [440.0, 554.37, 659.25], "riad": [349.23, 440.0, 523.25], "medina": [293.66, 349.23, 440.0], "retro": [523.25, 261.63, 523.25]};
+  const THEMES = [{"k": "mosque", "name": "Mosque Gold", "mode": "dark"}, {"k": "zellige", "name": "Zellige", "mode": "dark"}, {"k": "andalus", "name": "Andalus", "mode": "dark"}, {"k": "space", "name": "Space", "mode": "dark"}, {"k": "jungle", "name": "Jungle", "mode": "dark"}, {"k": "robot", "name": "Robot", "mode": "dark"}, {"k": "riad", "name": "Riad", "mode": "light"}, {"k": "medina", "name": "Medina", "mode": "light"}];
+  const ORDER_META = {"faq": {"icon": "❓", "name": "FAQ", "cat": "start", "cat_name": "Start here"}, "what-is": {"icon": "🧭", "name": "What Replit is", "cat": "start", "cat_name": "Start here"}, "signup": {"icon": "⬇️", "name": "Sign up", "cat": "start", "cat_name": "Start here"}, "interface": {"icon": "🖥️", "name": "The workspace", "cat": "start", "cat_name": "Start here"}, "pricing": {"icon": "💳", "name": "Pricing & credits", "cat": "start", "cat_name": "Start here"}, "agent": {"icon": "✨", "name": "Agent 4", "cat": "agent", "cat_name": "Agent"}, "agent-modes": {"icon": "⚡", "name": "Effort modes", "cat": "agent", "cat_name": "Agent"}, "repls": {"icon": "📦", "name": "Repls", "cat": "work", "cat_name": "Workspace"}, "templates": {"icon": "🎨", "name": "Templates", "cat": "work", "cat_name": "Workspace"}, "shell-packages": {"icon": "⌨️", "name": "Shell & packages", "cat": "work", "cat_name": "Workspace"}, "secrets": {"icon": "🔐", "name": "Secrets", "cat": "data", "cat_name": "Data"}, "replit-db": {"icon": "🗃️", "name": "Replit DB", "cat": "data", "cat_name": "Data"}, "postgres": {"icon": "🐘", "name": "PostgreSQL", "cat": "data", "cat_name": "Data"}, "object-storage": {"icon": "🗂️", "name": "Object storage", "cat": "data", "cat_name": "Data"}, "deploy-overview": {"icon": "🗺️", "name": "Deployment overview", "cat": "deploy", "cat_name": "Deploy"}, "autoscale": {"icon": "📈", "name": "Autoscale", "cat": "deploy", "cat_name": "Deploy"}, "static": {"icon": "📄", "name": "Static", "cat": "deploy", "cat_name": "Deploy"}, "reserved-vm": {"icon": "🖥️", "name": "Reserved VM", "cat": "deploy", "cat_name": "Deploy"}, "scheduled": {"icon": "⏰", "name": "Scheduled", "cat": "deploy", "cat_name": "Deploy"}, "recipes": {"icon": "⭐", "name": "Build recipes", "cat": "recipes", "cat_name": "Build"}, "gallery": {"icon": "🎨", "name": "Generation gallery", "cat": "recipes", "cat_name": "Build"}, "multiplayer": {"icon": "👥", "name": "Multiplayer", "cat": "collab", "cat_name": "Collaborate & integrate"}, "integrations": {"icon": "🔌", "name": "Integrations", "cat": "collab", "cat_name": "Collaborate & integrate"}, "replit-api": {"icon": "🌐", "name": "API & CLI", "cat": "ref", "cat_name": "Reference"}, "resources": {"icon": "🔗", "name": "Resources", "cat": "ref", "cat_name": "Reference"}};
+
+  let currentLang = 'en', currentTheme = 'mosque', soundOn = true;
+  let konamiIdx = 0;
+  const KONAMI = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+
+  // ── Splash ──
+  function dismissSplash() {
+    document.getElementById('splash').classList.add('hidden');
+    playMelody(MELODIES[currentTheme]);
+  }
+  setTimeout(dismissSplash, 2500);
+
+  // ── Theme ──
+  function buildThemeMenu() {
+    const menu = document.getElementById('theme-menu');
+    menu.innerHTML = '';
+    THEMES.forEach(t => {
+      const opt = document.createElement('div');
+      opt.className = 'theme-opt';
+      opt.innerHTML = `<span class="theme-swatch" style="background:linear-gradient(135deg,var(--accent),var(--accent-2))"></span><span>${t.name}</span>`;
+      opt.onclick = () => { setTheme(t.k); toggleThemeMenu(); };
+      menu.appendChild(opt);
+    });
+  }
+  function toggleThemeMenu() {
+    document.getElementById('theme-menu').classList.toggle('open');
+  }
+  function setTheme(k) {
+    currentTheme = k;
+    document.documentElement.setAttribute('data-theme', k);
+    const list = [...THEMES, {k:'retro',name:'🕹️ Retro'}];
+    const theme = list.find(t => t.k === k);
+    document.getElementById('theme-current').textContent = '🎨 ' + (theme ? theme.name : k);
+    localStorage.setItem('theme', k);
+    playMelody(MELODIES[k]);
+    glowBismillah();
+  }
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.control-group')) {
+      document.getElementById('theme-menu').classList.remove('open');
+    }
+  });
+
+  // ── Language ──
+  function setLang(lang) {
+    currentLang = lang;
+    document.documentElement.setAttribute('lang', lang);
+    document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    const t = I18N[lang];
+    document.getElementById('splash-tag').textContent = t.splash_tag;
+    document.getElementById('splash-sub').textContent = t.splash_sub;
+    document.getElementById('title').innerHTML = `${t.title_main} <em>${t.title_em}</em> ${t.title_end}`;
+    document.getElementById('tagline').textContent = t.tagline;
+    document.getElementById('qs-title').textContent = t.qs_title;
+    document.getElementById('qs-desc').textContent = t.qs_desc;
+    document.getElementById('qs-s1').textContent = t.qs_s1;
+    document.getElementById('qs-s2').textContent = t.qs_s2;
+    document.getElementById('qs-s3').textContent = t.qs_s3;
+    document.getElementById('browse-title').textContent = t.browse_title;
+    document.getElementById('browse-desc').innerHTML = t.browse_desc.replace('⌘K', '<kbd>⌘K</kbd>');
+    document.getElementById('status-text').textContent = t.status_ready;
+    document.getElementById('footer-powered').textContent = t.footer_powered;
+    document.getElementById('cmdk-input').placeholder = t.search_placeholder;
+    document.getElementById('cmdk-hint').textContent = t.search_hint;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.dataset.i18n;
+      if (t[key]) el.textContent = t[key];
+    });
+    document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+    localStorage.setItem('lang', lang);
+  }
+
+  // ── Audio ──
+  let audioCtx = null;
+  function getAudio() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    return audioCtx;
+  }
+  function playTone(freq, dur=0.12, delay=0) {
+    if (!soundOn) return;
+    const ctx = getAudio();
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = 'sine'; o.frequency.value = freq;
+    o.connect(g); g.connect(ctx.destination);
+    const now = ctx.currentTime + delay;
+    g.gain.setValueAtTime(0, now);
+    g.gain.linearRampToValueAtTime(0.08, now + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    o.start(now); o.stop(now + dur);
+  }
+  function playMelody(notes) {
+    if (!notes) return;
+    notes.forEach((n, i) => playTone(n, 0.15, i * 0.12));
+  }
+  function playSuccess() { playTone(523.25, 0.08); playTone(659.25, 0.12, 0.08); }
+  function playClick() { playTone(600, 0.03); }
+  function toggleSound() {
+    soundOn = !soundOn;
+    const btn = document.getElementById('sound-btn');
+    btn.classList.toggle('active', soundOn);
+    btn.textContent = soundOn ? '♪' : '✕';
+    localStorage.setItem('sound', soundOn ? '1' : '0');
+    if (soundOn) playSuccess();
+  }
+
+  // ── Bismillah glow ──
+  function glowBismillah() {
+    const b = document.getElementById('bismillah');
+    b.classList.add('glow');
+    setTimeout(() => b.classList.remove('glow'), 800);
+  }
+
+  // ── Router ──
+  function route() {
+    const hash = location.hash.slice(1);
+    const landing = document.getElementById('view-landing');
+    const reader = document.getElementById('view-reader');
+    if (!hash || !ORDER_META[hash]) {
+      landing.classList.remove('hidden');
+      reader.classList.add('hidden');
+      document.querySelectorAll('.section-article').forEach(a => a.classList.remove('active'));
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    } else {
+      landing.classList.add('hidden');
+      reader.classList.remove('hidden');
+      document.querySelectorAll('.section-article').forEach(a => {
+        a.classList.toggle('active', a.dataset.section === hash);
+      });
+      document.querySelectorAll('.side-item').forEach(i => {
+        i.classList.toggle('active', i.dataset.sid === hash);
+      });
+      // close mobile sidebar
+      document.querySelector('.sidebar')?.classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      playClick();
+    }
+  }
+  window.addEventListener('hashchange', route);
+
+  // ── Copy ──
+  function copyText(btn, text) {
+    navigator.clipboard.writeText(text).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = '✓';
+      playSuccess();
+      setTimeout(() => btn.textContent = orig, 1500);
+    });
+  }
+  function setupCopyButtons() {
+    document.querySelectorAll('.code-wrap').forEach(wrap => {
+      if (wrap.querySelector('.copy-btn')) return;
+      const btn = document.createElement('button');
+      btn.className = 'copy-btn';
+      btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>Copy';
+      wrap.appendChild(btn);
+      btn.onclick = async () => {
+        const code = wrap.querySelector('pre code');
+        if (!code) return;
+        try {
+          await navigator.clipboard.writeText(code.innerText);
+          btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Copied';
+          btn.classList.add('copied');
+          playSuccess();
+          setTimeout(() => {
+            btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>Copy';
+            btn.classList.remove('copied');
+          }, 1800);
+        } catch (e) { btn.textContent = 'Err'; }
+      };
+    });
+  }
+
+  // ── Command palette ──
+  let cmdkResults = [];
+  let cmdkIdx = 0;
+  function openCmdk() {
+    document.getElementById('cmdk').classList.add('open');
+    document.getElementById('cmdk-input').value = '';
+    document.getElementById('cmdk-input').focus();
+    renderCmdk('');
+    playClick();
+  }
+  function closeCmdk() {
+    document.getElementById('cmdk').classList.remove('open');
+  }
+  function handleCmdkClick(e) {
+    if (e.target.id === 'cmdk') closeCmdk();
+  }
+  function fuzzy(text, query) {
+    text = text.toLowerCase(); query = query.toLowerCase();
+    if (!query) return 100;
+    if (text.includes(query)) return 100 - text.indexOf(query);
+    let ti = 0, qi = 0, score = 0;
+    while (ti < text.length && qi < query.length) {
+      if (text[ti] === query[qi]) { score += 1; qi++; }
+      ti++;
+    }
+    return qi === query.length ? score : 0;
+  }
+  function renderCmdk(query) {
+    const results = document.getElementById('cmdk-results');
+    results.innerHTML = '';
+    const items = Object.keys(ORDER_META).map(sid => {
+      const m = ORDER_META[sid];
+      const score = fuzzy(m.name + ' ' + m.cat_name, query);
+      return { sid, ...m, score };
+    }).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
+    cmdkResults = items;
+    cmdkIdx = 0;
+    if (!items.length) {
+      results.innerHTML = `<div class="cmdk-empty">${I18N[currentLang].nothing_found}</div>`;
+      return;
+    }
+    // group by category
+    const byCat = {};
+    items.forEach(it => { (byCat[it.cat_name] ||= []).push(it); });
+    let globalIdx = 0;
+    Object.entries(byCat).forEach(([cat, its]) => {
+      const label = document.createElement('div');
+      label.className = 'cmdk-group-label';
+      label.textContent = cat;
+      results.appendChild(label);
+      its.forEach(it => {
+        const row = document.createElement('a');
+        row.className = 'cmdk-item' + (globalIdx === cmdkIdx ? ' active' : '');
+        row.href = '#' + it.sid;
+        row.dataset.idx = globalIdx;
+        row.innerHTML = `<span class="ci-icon">${it.icon}</span>
+          <span class="ci-name">${it.name}</span>
+          <span class="ci-cat">${it.cat_name}</span>`;
+        row.onclick = (e) => { e.preventDefault(); location.hash = it.sid; closeCmdk(); };
+        row.onmouseenter = () => { cmdkIdx = parseInt(row.dataset.idx); updateCmdkActive(); };
+        results.appendChild(row);
+        globalIdx++;
+      });
+    });
+  }
+  function updateCmdkActive() {
+    document.querySelectorAll('.cmdk-item').forEach(el => {
+      el.classList.toggle('active', parseInt(el.dataset.idx) === cmdkIdx);
+    });
+    const active = document.querySelector('.cmdk-item.active');
+    if (active) active.scrollIntoView({ block: 'nearest' });
+  }
+  document.addEventListener('keydown', (e) => {
+    if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) {
+      e.preventDefault();
+      openCmdk();
+      return;
+    }
+    const cmdkOpen = document.getElementById('cmdk').classList.contains('open');
+    if (cmdkOpen) {
+      if (e.key === 'Escape') { e.preventDefault(); closeCmdk(); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); cmdkIdx = Math.min(cmdkIdx + 1, cmdkResults.length - 1); updateCmdkActive(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); cmdkIdx = Math.max(cmdkIdx - 1, 0); updateCmdkActive(); }
+      else if (e.key === 'Enter') {
+        e.preventDefault();
+        const it = cmdkResults[cmdkIdx];
+        if (it) { location.hash = it.sid; closeCmdk(); }
+      }
+      return;
+    }
+    // Konami
+    if (e.key === KONAMI[konamiIdx]) {
+      konamiIdx++;
+      if (konamiIdx === KONAMI.length) {
+        setTheme('retro');
+        document.getElementById('pet').textContent = '🤖';
+        konamiIdx = 0;
+      }
+    } else konamiIdx = 0;
+  });
+  document.getElementById('cmdk-input').addEventListener('input', (e) => {
+    renderCmdk(e.target.value);
+  });
+
+  // ── Sidebar toggle (mobile) ──
+  function toggleSidebar() {
+    document.querySelector('.sidebar')?.classList.toggle('open');
+  }
+
+  // ── Hijri date ──
+  function updateHijri() {
+    try {
+      const hijri = new Intl.DateTimeFormat('en-TN-u-ca-islamic', {
+        day: 'numeric', month: 'long', year: 'numeric'
+      }).format(new Date());
+      document.getElementById('hijri').textContent = hijri;
+    } catch (e) {
+      document.getElementById('hijri').textContent = '';
+    }
+  }
+
+  // ── Pixel pet & matrix rain ──
+  function petClick() {
+    const pet = document.getElementById('pet');
+    pet.textContent = '😸';
+    playMelody(MELODIES[currentTheme]);
+    setTimeout(() => pet.textContent = '🐱', 1500);
+  }
+  let logoClicks = 0, logoTimer = null;
+  document.querySelectorAll('.splash-logo, .pixel-pet, .brand .logo').forEach(el => {
+    el.addEventListener('click', () => {
+      logoClicks++;
+      clearTimeout(logoTimer);
+      logoTimer = setTimeout(() => logoClicks = 0, 800);
+      if (logoClicks >= 3) { startMatrix(); logoClicks = 0; }
+    });
+  });
+  function startMatrix() {
+    const c = document.getElementById('matrix');
+    c.classList.add('active');
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    const ctx = c.getContext('2d');
+    const chars = 'ابجدهوزحطيكلمنسعفصقرشتثخذضظغ٠١٢٣٤٥٦٧٨٩';
+    const cols = Math.floor(c.width / 14);
+    const drops = Array(cols).fill(1);
+    let frames = 0;
+    const interval = setInterval(() => {
+      ctx.fillStyle = 'rgba(0,0,0,0.08)';
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent');
+      ctx.font = '14px Amiri';
+      drops.forEach((y, i) => {
+        ctx.fillText(chars[Math.floor(Math.random() * chars.length)], i * 14, y * 14);
+        drops[i] = y * 14 > c.height && Math.random() > 0.975 ? 0 : y + 1;
+      });
+      frames++;
+      if (frames > 150) { clearInterval(interval); c.classList.remove('active'); }
+    }, 40);
+  }
+
+  // ── Init ──
+  document.addEventListener('DOMContentLoaded', () => {
+    const savedTheme = localStorage.getItem('theme') || 'mosque';
+    const savedLang = localStorage.getItem('lang') || 'en';
+    const savedSound = localStorage.getItem('sound');
+    if (savedSound === '0') {
+      soundOn = false;
+      document.getElementById('sound-btn').classList.remove('active');
+      document.getElementById('sound-btn').textContent = '✕';
+    }
+    buildThemeMenu();
+    setTheme(savedTheme);
+    setLang(savedLang);
+    updateHijri();
+    setupCopyButtons();
+    route();
+  });
+</script>
+
+</body>
+</html>
